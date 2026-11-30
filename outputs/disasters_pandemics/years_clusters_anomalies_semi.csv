@@ -1,0 +1,67 @@
+year,disasters,pandemic,cluster,distance_to_centre,isolation_score,isolation_forest,z_rule,seed,label_spreading_indicators,self_training_indicators,label_spreading_type_profile,self_training_type_profile
+1959,2.135180772223406,-0.2695716609643643,major disaster,0.6148,0.5392087727106849,False,True,False,ordinary,major disaster,ordinary,ordinary
+1960,2.645960702565787,-0.2695716609643643,major disaster,1.1256,0.5913670334775969,True,True,False,ordinary,major disaster,ordinary,ordinary
+1961,2.2220000019150867,-0.2695716609643643,major disaster,0.7016,0.5561232465183287,True,True,False,ordinary,major disaster,ordinary,ordinary
+1962,-0.2994490040965947,-0.2695716609643643,ordinary,0.1992,0.36057493734904933,False,False,False,ordinary,ordinary,ordinary,ordinary
+1963,0.1714766615490516,-0.2695716609643643,ordinary,0.6684,0.4112923892915471,False,False,False,ordinary,ordinary,ordinary,ordinary
+1964,-0.5492490587764833,-0.2695716609643643,ordinary,0.0619,0.392332328167117,False,False,True,ordinary,ordinary,ordinary,ordinary
+1965,2.1437545275988827,-0.2695716609643643,major disaster,0.6234,0.5873375422839873,True,True,False,ordinary,major disaster,major disaster,major disaster
+1966,2.0623403409929493,-0.2695716609643643,major disaster,0.542,0.5176609400702111,False,True,False,ordinary,major disaster,major disaster,major disaster
+1967,2.0318879006414647,-0.2695716609643643,major disaster,0.5115,0.536923191352589,False,True,False,ordinary,major disaster,major disaster,major disaster
+1968,-0.2321460083490451,-0.2695716609643643,ordinary,0.2659,0.3830814935891677,False,False,False,ordinary,ordinary,ordinary,ordinary
+1969,-0.8214630787473127,-0.2695716609643643,ordinary,0.3269,0.36888651670428474,False,False,False,ordinary,ordinary,ordinary,ordinary
+1970,1.7830839156721288,-0.2695716609643643,major disaster,0.2627,0.5614255406572984,True,False,True,major disaster,major disaster,major disaster,major disaster
+1971,-0.48496201077829904,-0.2695716609643643,ordinary,0.0337,0.37246973694269986,False,False,True,ordinary,ordinary,ordinary,ordinary
+1972,-0.3481995802910619,-0.2695716609643643,ordinary,0.1513,0.36015822411432463,False,False,True,ordinary,ordinary,ordinary,ordinary
+1973,-0.6652814572944143,-0.2695716609643643,ordinary,0.1721,0.36899244527466546,False,False,False,ordinary,ordinary,ordinary,ordinary
+1974,0.6341887720915684,-0.2695716609643643,major disaster,0.8862,0.49095503788788425,False,False,False,major disaster,ordinary,ordinary,ordinary
+1975,0.29690369331238103,-0.2695716609643643,ordinary,0.7937,0.45915843269143136,False,False,False,ordinary,ordinary,ordinary,ordinary
+1976,1.531448583877367,-0.2695716609643643,major disaster,0.0111,0.543187052611091,False,False,True,major disaster,major disaster,major disaster,major disaster
+1977,0.061514586801879045,-0.2695716609643643,ordinary,0.5585,0.4216390235435688,False,False,False,ordinary,ordinary,ordinary,ordinary
+1978,0.25012776465326614,-0.2695716609643643,ordinary,0.7469,0.40845820213394457,False,False,False,ordinary,ordinary,ordinary,ordinary
+1979,-1.0118258292046682,-0.2695716609643643,ordinary,0.5167,0.36908080610555744,False,False,False,ordinary,ordinary,ordinary,ordinary
+1980,-0.40315593974805936,-0.2695716609643643,ordinary,0.0982,0.3891689186876737,False,False,True,ordinary,ordinary,ordinary,ordinary
+1981,-0.1101802620184279,-0.2695716609643643,ordinary,0.3873,0.39223038349570594,False,False,False,ordinary,ordinary,ordinary,ordinary
+1982,-0.1739615641255754,-0.2695716609643643,ordinary,0.3237,0.3912952987773573,False,False,False,ordinary,ordinary,ordinary,ordinary
+1983,1.0899421851667388,-0.2695716609643643,major disaster,0.4304,0.494508181613893,False,False,False,major disaster,major disaster,major disaster,major disaster
+1984,1.3079052044931159,-0.2695716609643643,major disaster,0.2125,0.48598275623797055,False,False,True,major disaster,major disaster,major disaster,major disaster
+1985,0.7745675354710218,-0.2695716609643643,major disaster,0.7458,0.4992959346583229,False,False,False,major disaster,ordinary,ordinary,major disaster
+1986,-1.0437339754552184,-0.2695716609643643,ordinary,0.5485,0.3716855839056095,False,False,False,ordinary,ordinary,ordinary,ordinary
+1987,-0.5499427712340574,-0.2695716609643643,ordinary,0.0625,0.4557026854901649,False,False,True,ordinary,ordinary,ordinary,ordinary
+1988,-0.047261747978760864,-0.2695716609643643,ordinary,0.45,0.3829681872280962,False,False,False,ordinary,ordinary,ordinary,ordinary
+1989,-0.8693244119331143,-0.2695716609643643,ordinary,0.3745,0.3556485745132703,False,False,False,ordinary,ordinary,ordinary,ordinary
+1990,0.05523935991637974,-0.2695716609643643,ordinary,0.5523,0.39091587794890686,False,False,False,ordinary,ordinary,ordinary,ordinary
+1991,0.8450554688937895,-0.2695716609643643,major disaster,0.6753,0.4919887212245337,False,False,False,major disaster,ordinary,ordinary,ordinary
+1992,-0.8415032888104933,-0.2695716609643643,ordinary,0.3468,0.384430950579797,False,False,False,ordinary,ordinary,ordinary,ordinary
+1993,-0.5332069034531242,-0.2695716609643643,ordinary,0.0488,0.3579836846121803,False,False,True,ordinary,ordinary,ordinary,ordinary
+1994,-0.8237191207669314,-0.2695716609643643,ordinary,0.3291,0.36114466812031715,False,False,False,ordinary,ordinary,ordinary,ordinary
+1995,-0.5214075929743305,-0.2695716609643643,ordinary,0.0406,0.3567516607793811,False,False,True,ordinary,ordinary,ordinary,ordinary
+1996,-0.7707040219299226,-0.2695716609643643,ordinary,0.2764,0.36093288264200624,False,False,False,ordinary,ordinary,ordinary,ordinary
+1997,-0.6496682240101285,-0.2695716609643643,ordinary,0.1568,0.47741453813320667,False,False,True,ordinary,ordinary,ordinary,ordinary
+1998,-0.041720873658434944,-0.2695716609643643,ordinary,0.4555,0.45900067263223226,False,False,False,ordinary,ordinary,ordinary,ordinary
+1999,0.18102578860955162,-0.2695716609643643,ordinary,0.6779,0.4459123703877702,False,False,False,ordinary,ordinary,ordinary,ordinary
+2000,-1.0140332074713925,-0.2695716609643643,ordinary,0.5189,0.37016128505168705,False,False,False,ordinary,ordinary,ordinary,ordinary
+2001,-0.3703482516996975,-0.2695716609643643,ordinary,0.1297,0.36768463020739095,False,False,True,ordinary,ordinary,ordinary,ordinary
+2002,-0.9193364930838124,-0.2695716609643643,ordinary,0.4244,0.38569475814406445,False,False,False,ordinary,ordinary,ordinary,ordinary
+2003,0.45648830676881763,-0.2695716609643643,ordinary,0.9531,0.5112509426432954,False,False,False,major disaster,ordinary,major disaster,ordinary
+2004,1.0191146300646923,-0.2695716609643643,major disaster,0.5013,0.44866725717345873,False,False,False,major disaster,ordinary,major disaster,ordinary
+2005,0.2915745189676546,-0.2695716609643643,ordinary,0.7883,0.3958017159378502,False,False,False,ordinary,ordinary,ordinary,ordinary
+2006,-0.5799579838631018,-0.2695716609643643,ordinary,0.0896,0.3793162433091245,False,False,True,ordinary,ordinary,ordinary,ordinary
+2007,-0.7829772611847924,-0.2695716609643643,ordinary,0.2886,0.38487401115946274,False,False,False,ordinary,ordinary,ordinary,ordinary
+2008,0.9604521077725899,-0.2695716609643643,major disaster,0.5599,0.4914890640560945,False,False,False,major disaster,ordinary,major disaster,ordinary
+2009,-1.0172212412692907,-0.2695716609643643,ordinary,0.5221,0.3999636080932057,False,False,False,ordinary,ordinary,ordinary,ordinary
+2010,1.1391144840777376,-0.2695716609643643,major disaster,0.3813,0.5912949778145737,True,False,True,major disaster,major disaster,major disaster,major disaster
+2011,-0.280566705642876,-0.2695716609643643,ordinary,0.2179,0.38884564526480236,False,False,False,ordinary,ordinary,ordinary,ordinary
+2012,-1.0815644086150802,-0.2695716609643643,ordinary,0.5863,0.3668932097573061,False,False,False,ordinary,ordinary,ordinary,ordinary
+2013,-0.6819707810714877,-0.2695716609643643,ordinary,0.1885,0.3637702457972096,False,False,False,ordinary,ordinary,ordinary,ordinary
+2014,-1.1732433755268172,-0.2695716609643643,ordinary,0.6779,0.3731144224300249,False,False,False,ordinary,ordinary,ordinary,ordinary
+2015,-0.669690645888487,-0.2695716609643643,ordinary,0.1764,0.40744117581906936,False,False,False,ordinary,ordinary,ordinary,ordinary
+2016,-1.1623207604851837,-0.2695716609643643,ordinary,0.6669,0.3700235170314559,False,False,False,ordinary,ordinary,ordinary,ordinary
+2017,-1.10514626711947,-0.2695716609643643,ordinary,0.6098,0.3983808635249543,False,False,False,ordinary,ordinary,ordinary,ordinary
+2018,-0.9975129182115801,-0.2695716609643643,ordinary,0.5024,0.41956863938609473,False,False,False,ordinary,ordinary,ordinary,ordinary
+2019,-1.0250283022345943,-0.2695716609643643,ordinary,0.5299,0.38303203198296953,False,False,False,ordinary,ordinary,ordinary,ordinary
+2020,-0.903037339062858,4.132807622156402,pandemic,0.6164,0.5191911001534837,False,True,False,pandemic,pandemic,pandemic,ordinary
+2021,-1.0892944579245971,4.626826416230377,pandemic,1.0821,0.5266008028855338,False,True,False,pandemic,pandemic,pandemic,ordinary
+2022,0.045974762596534505,3.785598158838633,pandemic,0.4229,0.5688165961477499,True,True,True,pandemic,pandemic,pandemic,pandemic
+2023,0.4422759674496134,2.7073201702255716,pandemic,1.3757,0.6033898422735285,True,True,False,pandemic,pandemic,major disaster,major disaster
+2024,0.06671858184612461,1.1913189513752398,ordinary,1.536,0.5327149159966488,False,False,False,ordinary,ordinary,pandemic,ordinary
