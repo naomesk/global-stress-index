@@ -1,0 +1,59 @@
+panel,true,predicted,count
+"Label spreading, death-rate indicators",ordinary,ordinary,35
+"Label spreading, death-rate indicators",ordinary,major disaster,1
+"Label spreading, death-rate indicators",ordinary,pandemic,0
+"Label spreading, death-rate indicators",major disaster,ordinary,6
+"Label spreading, death-rate indicators",major disaster,major disaster,6
+"Label spreading, death-rate indicators",major disaster,pandemic,0
+"Label spreading, death-rate indicators",pandemic,ordinary,0
+"Label spreading, death-rate indicators",pandemic,major disaster,0
+"Label spreading, death-rate indicators",pandemic,pandemic,3
+"Self-training, death-rate indicators",ordinary,ordinary,36
+"Self-training, death-rate indicators",ordinary,major disaster,0
+"Self-training, death-rate indicators",ordinary,pandemic,0
+"Self-training, death-rate indicators",major disaster,ordinary,5
+"Self-training, death-rate indicators",major disaster,major disaster,7
+"Self-training, death-rate indicators",major disaster,pandemic,0
+"Self-training, death-rate indicators",pandemic,ordinary,0
+"Self-training, death-rate indicators",pandemic,major disaster,0
+"Self-training, death-rate indicators",pandemic,pandemic,3
+"Random Forest, death-rate indicators (4-fold CV)",ordinary,ordinary,46
+"Random Forest, death-rate indicators (4-fold CV)",ordinary,major disaster,0
+"Random Forest, death-rate indicators (4-fold CV)",ordinary,pandemic,0
+"Random Forest, death-rate indicators (4-fold CV)",major disaster,ordinary,0
+"Random Forest, death-rate indicators (4-fold CV)",major disaster,major disaster,16
+"Random Forest, death-rate indicators (4-fold CV)",major disaster,pandemic,0
+"Random Forest, death-rate indicators (4-fold CV)",pandemic,ordinary,0
+"Random Forest, death-rate indicators (4-fold CV)",pandemic,major disaster,0
+"Random Forest, death-rate indicators (4-fold CV)",pandemic,pandemic,4
+"Label spreading, disaster-type profile",ordinary,ordinary,34
+"Label spreading, disaster-type profile",ordinary,major disaster,1
+"Label spreading, disaster-type profile",ordinary,pandemic,1
+"Label spreading, disaster-type profile",major disaster,ordinary,6
+"Label spreading, disaster-type profile",major disaster,major disaster,6
+"Label spreading, disaster-type profile",major disaster,pandemic,0
+"Label spreading, disaster-type profile",pandemic,ordinary,0
+"Label spreading, disaster-type profile",pandemic,major disaster,1
+"Label spreading, disaster-type profile",pandemic,pandemic,2
+"Self-training, disaster-type profile",ordinary,ordinary,36
+"Self-training, disaster-type profile",ordinary,major disaster,0
+"Self-training, disaster-type profile",ordinary,pandemic,0
+"Self-training, disaster-type profile",major disaster,ordinary,7
+"Self-training, disaster-type profile",major disaster,major disaster,5
+"Self-training, disaster-type profile",major disaster,pandemic,0
+"Self-training, disaster-type profile",pandemic,ordinary,2
+"Self-training, disaster-type profile",pandemic,major disaster,1
+"Self-training, disaster-type profile",pandemic,pandemic,0
+"Random Forest, disaster-type profile (4-fold CV)",ordinary,ordinary,46
+"Random Forest, disaster-type profile (4-fold CV)",ordinary,major disaster,0
+"Random Forest, disaster-type profile (4-fold CV)",ordinary,pandemic,0
+"Random Forest, disaster-type profile (4-fold CV)",major disaster,ordinary,5
+"Random Forest, disaster-type profile (4-fold CV)",major disaster,major disaster,11
+"Random Forest, disaster-type profile (4-fold CV)",major disaster,pandemic,0
+"Random Forest, disaster-type profile (4-fold CV)",pandemic,ordinary,1
+"Random Forest, disaster-type profile (4-fold CV)",pandemic,major disaster,0
+"Random Forest, disaster-type profile (4-fold CV)",pandemic,pandemic,3
+Isolation Forest vs |z| > 2 rule,normal,normal,54
+Isolation Forest vs |z| > 2 rule,normal,unusual,2
+Isolation Forest vs |z| > 2 rule,unusual,normal,5
+Isolation Forest vs |z| > 2 rule,unusual,unusual,5

@@ -40,11 +40,13 @@
 <tr><td>Best model on the full index (2016&ndash;2024)</td><td>Quadratic trend, MAE 36.8</td></tr>
 <tr><td>Disaster and pandemic K-means: ordinary / major disaster / pandemic</td><td>46 / 16 / 4</td></tr>
 <tr><td>Semi-supervised, disaster and pandemic years: self-training / label spreading</td><td>90% / 86%</td></tr>
+<tr><td>Periods classified from the domain scores, 5-fold CV: Random Forest / SVM / KNN accuracy</td><td>0.95 / 0.94 / 0.89</td></tr>
+<tr><td>Next year's period, 2016&ndash;2024: classifiers / last year's period (accuracy)</td><td>0.44 / 0.78</td></tr>
 </tbody></table>
 </section>
 
 <section id="colab"><h2>Option A: Google Colab</h2>
-<p>The fastest way. The notebook downloads every file itself and runs each step with explanations, in this order: setup, loading and inspecting the data, preprocessing, the four domains (with PCA for climate), per-domain models, the disaster and pandemic analysis, the index, the periods, the scenarios and the evaluation. Its last cell compares its numbers with the report.</p>
+<p>The fastest way. The notebook downloads every file itself and runs each step with explanations, in this order: setup, loading and inspecting the data, preprocessing, the four domains (with PCA for climate), per-domain models, the disaster and pandemic analysis, the index, the periods, the scenarios, the evaluation, and the classification scores (confusion matrices, accuracy, precision, recall, F1, specificity and ROC curves). Its last cell compares its numbers with the report.</p>
 <div class="steps">
 <div class="step"><p><b>Open the notebook in Colab:</b> <a href="https://colab.research.google.com/github/naomesk/global-stress-index/blob/main/notebooks/Global_Stress_Index_Colab.ipynb">Global_Stress_Index_Colab.ipynb</a>. You need a Google account.</p></div>
 <div class="step"><p><b>Run everything:</b> Runtime &rarr; Run all. It takes about two minutes; most of it is downloading the COVID-19 file (about 100 MB).</p></div>
@@ -76,7 +78,7 @@ pip install -r requirements.txt</code></pre></div>
 <tr><td><code>data/processed/</code></td><td>One standardized table per domain (climate, mortality, disasters, pandemic) and its settings</td></tr>
 <tr><td><code>outputs/disasters_pandemics/</code></td><td>Disaster and pandemic analysis: <code>summary.json</code>, test errors, clusters, Isolation Forest flags, semi-supervised labels, figures</td></tr>
 <tr><td><code>outputs/adopted/climate/</code>, <code>outputs/adopted/mortality/</code></td><td>Climate and mortality model results and how each table was built (<code>ADOPTION_REPORT.md</code>)</td></tr>
-<tr><td><code>outputs/combined/</code></td><td>The index, periods, label spreading, scenarios, test errors, Random Forest importances, <code>results_summary.json</code> and Figures 1&ndash;5</td></tr>
+<tr><td><code>outputs/combined/</code></td><td>The index, periods, label spreading, scenarios, test errors, Random Forest importances, <code>classification_metrics.csv</code>, <code>confusion_matrices.csv</code>, <code>results_summary.json</code> and Figures 1&ndash;7</td></tr>
 </tbody></table>
 </section>
 
@@ -95,7 +97,7 @@ pip install -r requirements.txt</code></pre></div>
 <p><code>run_all.py</code> runs these three steps. Each can also be run on its own.</p>
 <h3>1. Disasters and pandemic</h3>
 <pre><code>python -m disasters_pandemics.module</code></pre>
-<p>Deaths per million people, then log(1 + x); a missing year means zero deaths; COVID-19 is zero before 2020. Methods: trend regressions, a Random Forest on the previous two years and naive baselines (supervised); K-means and an Isolation Forest (unsupervised); label spreading and self-training from the 20% most typical years of each cluster (semi-supervised).</p>
+<p>Deaths per million people, then log(1 + x); a missing year means zero deaths; COVID-19 is zero before 2020. Methods: trend regressions, a Random Forest on the previous two years and naive baselines (supervised); K-means and an Isolation Forest (unsupervised); label spreading and self-training from the 20% most typical years of each cluster (semi-supervised); KNN, SVM and Random Forest classifiers of the clusters with 4-fold cross-validation. Every class prediction is scored with a confusion matrix, accuracy, precision, recall, F1, specificity and ROC AUC (<code>classification_metrics.csv</code>).</p>
 <h3>2. Climate and mortality</h3>
 <pre><code>python -m tools.adopt convert --domain climate --file climate/data/clean/climate_full_cleaned.csv \
     --indicators temp_anomaly,co2_ppm,owid_co2_per_capita,owid_methane,owid_nitrous_oxide --pca
@@ -104,7 +106,7 @@ python -m tools.adopt convert --domain mortality --file mortality/crude-death-ra
 <p>Each indicator is standardized (z-score over 1959&ndash;2024, higher = more stress). The five climate indicators are combined with the weights of the first principal component; mortality is the World crude death rate (2024 repeats 2023). The same trend, Random Forest and K-means set is run on each score.</p>
 <h3>3. The index</h3>
 <pre><code>python -m integration.combine</code></pre>
-<p>The index is the average of the four domain scores, rescaled to 0&ndash;100. K-means (<i>k</i> = 3) groups the years into calm, stressed and crisis; label spreading recovers the hidden labels from 14 known years. Each indicator is extended to 2100 with its last-20-year trend (climate &times; 0.5, 1.0 or 1.5; others not below their historical minimum; no new pandemic). Trend regressions, a Random Forest and naive baselines are tested on 2016&ndash;2024.</p>
+<p>The index is the average of the four domain scores, rescaled to 0&ndash;100. K-means (<i>k</i> = 3) groups the years into calm, stressed and crisis; label spreading recovers the hidden labels from 14 known years. Each indicator is extended to 2100 with its last-20-year trend (climate &times; 0.5, 1.0 or 1.5; others not below their historical minimum; no new pandemic). Trend regressions, a Random Forest and naive baselines are tested on 2016&ndash;2024 (MAE, RMSE). KNN, SVM and Random Forest classifiers learn the periods from the domain scores (5-fold cross-validation) and forecast next year's period; with label spreading, they are scored with confusion matrices, accuracy, precision, recall, F1, specificity and ROC AUC.</p>
 </section>
 
 <section id="check"><h2>Check your results</h2>

@@ -194,3 +194,27 @@ def test_owid_disaster_file_gives_totals_and_types(tmp_path, monkeypatch):
     t = io.load_disaster_deaths_by_type()
     assert t.loc[2000, "drought"] == 5 and t.loc[2001, "storm"] == 3 and t.loc[2001, "other"] == 1
     assert io.load_disaster_event_counts() is None
+
+
+def test_class_metrics_match_hand_computation():
+    sys.path.insert(0, str(ROOT))
+    from common.models import class_metrics
+    y = [0, 0, 1, 1]
+    p = [0, 1, 1, 1]
+    m = class_metrics(y, p, [0, 1], proba=[[0.9, 0.1], [0.4, 0.6], [0.2, 0.8], [0.1, 0.9]])
+    assert m["accuracy"] == 0.75
+    assert abs(m["precision"] - (1.0 + 2 / 3) / 2) < 1e-9      # class 0: 1/1, class 1: 2/3
+    assert abs(m["recall"] - (0.5 + 1.0) / 2) < 1e-9
+    assert abs(m["specificity"] - (1.0 + 0.5) / 2) < 1e-9      # TN/(TN+FP) per class
+    assert m["roc_auc"] == 1.0
+
+
+def test_classification_outputs(run_dir):
+    comb = pd.read_csv(run_dir / "outputs" / "combined" / "classification_metrics.csv")
+    assert {"Label spreading", "KNN (k = 5)", "SVM (RBF kernel)", "Random Forest"} <= set(comb.model)
+    assert comb.accuracy.between(0, 1).all()
+    dp = pd.read_csv(run_dir / "outputs" / "disasters_pandemics" / "classification_metrics.csv")
+    assert {"Label spreading", "Self-training", "Isolation Forest"} <= set(dp.model)
+    for f in ("combined/fig6_confusion_matrices.png", "combined/fig7_roc.png",
+              "disasters_pandemics/fig_dp6_confusion_matrices.png"):
+        assert (run_dir / "outputs" / f).exists(), f

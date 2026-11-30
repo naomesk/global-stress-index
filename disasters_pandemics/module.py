@@ -46,7 +46,8 @@ from sklearn.preprocessing import StandardScaler
 import config
 from common import io, plotting, prep
 from common.contract import save_domain
-from common.models import kmeans_selection, mae, rmse, run_domain_models
+from common.models import (class_metrics, confusion_frame, cv_classify, kmeans_selection, mae, rmse,
+                           run_domain_models)
 
 OUT = config.OUTPUTS / "disasters_pandemics"
 YEARS = range(config.YEAR_START, config.YEAR_END + 1)
@@ -147,13 +148,17 @@ def semi_supervised(features: pd.DataFrame, label: pd.Series, seeds: list):
                           "self_training": [CLUSTER_NAMES[i] for i in st.predict(X)]}, index=label.index)
     hidden = table[~table.seed]
     result = {}
+    probas = {"label_spreading": ls.label_distributions_, "self_training": st.predict_proba(X)}
+    y_true = label.map(code).values[~is_seed]
     for method in ("label_spreading", "self_training"):
         agree = int((hidden[method] == hidden.kmeans).sum())
         conf = pd.crosstab(hidden.kmeans, hidden[method]).reindex(index=CLUSTER_NAMES, columns=CLUSTER_NAMES,
                                                                 fill_value=0)
+        y_pred = table[method].map(code).values[~is_seed]
         result[method] = {"agree": agree, "hidden": len(hidden), "share": agree / len(hidden),
                           "confusion": conf,
-                          "disagree_years": [int(t) for t in hidden.index[hidden[method] != hidden.kmeans]]}
+                          "disagree_years": [int(t) for t in hidden.index[hidden[method] != hidden.kmeans]],
+                          "metrics": class_metrics(y_true, y_pred, [0, 1, 2], probas[method][~is_seed])}
     return table, result
 
 
@@ -345,6 +350,43 @@ def main():
             r["confusion"].to_csv(OUT / f"semi_supervised_{fs}_{method}_confusion.csv", index_label="kmeans")
     semi_table = semi_tables["indicators"]
     fig_semi(scores, semi_table, OUT / "fig_dp4_semi_supervised.png")
+
+    # ------------------------------------- (f) classification metrics
+    # Supervised counterpart of (e): KNN, SVM and Random Forest learn the clusters from
+    # all labelled years (stratified 4-fold cross-validation; the pandemic cluster has 4 years).
+    code = {n: i for i, n in enumerate(CLUSTER_NAMES)}
+    y_all = label.map(code).values
+    cls_rows, cms = [], {}
+    for fs, feats in feature_sets.items():
+        fs_name = "death-rate indicators" if fs == "indicators" else "disaster-type profile"
+        for method, r in semi[fs].items():
+            nice = "Label spreading" if method == "label_spreading" else "Self-training"
+            cls_rows.append({"task": f"Clusters, {len(label) - len(seeds)} hidden years (semi-supervised)",
+                             "features": fs_name, "model": nice, **r.pop("metrics")})
+            cms[f"{nice}, {fs_name}"] = r["confusion"]
+        folds = int(min(5, label.value_counts().min()))
+        for name, (pred, pr) in cv_classify(feats.values, y_all, [0, 1, 2], folds=folds).items():
+            cls_rows.append({"task": f"Clusters, all years ({folds}-fold CV)", "features": fs_name, "model": name,
+                             **class_metrics(y_all, pred, [0, 1, 2], pr)})
+            if name == "Random Forest":
+                cms[f"Random Forest, {fs_name} ({folds}-fold CV)"] = confusion_frame(y_all, pred, [0, 1, 2],
+                                                                                    CLUSTER_NAMES)
+    zf = flags.z_rule.values
+    iso_m = class_metrics(zf.astype(int), flags.isolation_forest.values.astype(int), [0, 1],
+                          np.column_stack([-flags.isolation_score.values, flags.isolation_score.values]))
+    cls_rows.append({"task": "Unusual years, Isolation Forest vs |z| > 2 rule", "features": "scores and type profile",
+                     "model": "Isolation Forest", **iso_m})
+    cms["Isolation Forest vs |z| > 2 rule"] = confusion_frame(zf.astype(int), flags.isolation_forest.values.astype(int),
+                                                              [0, 1], ["normal", "unusual"])
+    cls_table = pd.DataFrame(cls_rows)
+    cls_table.to_csv(OUT / "classification_metrics.csv", index=False)
+    pd.concat({k: v.stack() for k, v in cms.items()}, names=["panel", "true", "predicted"]).rename(
+        "count").to_csv(OUT / "confusion_matrices.csv")
+    keep = ["Label spreading, death-rate indicators", "Self-training, death-rate indicators",
+            "Random Forest, death-rate indicators (4-fold CV)", "Self-training, disaster-type profile",
+            "Random Forest, disaster-type profile (4-fold CV)", "Isolation Forest vs |z| > 2 rule"]
+    plotting.confusion_grid({k: cms[k] for k in keep if k in cms}, OUT / "fig_dp6_confusion_matrices.png", ncols=3)
+    summary["classification"] = cls_table.round(4).to_dict(orient="records")
 
     years = scores.join(label).join(dist.round(4)).join(flags).join(semi_table[["seed"]])
     for fs, t in semi_tables.items():

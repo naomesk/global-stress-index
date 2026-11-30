@@ -31,7 +31,8 @@ from sklearn.semi_supervised import LabelSpreading
 import config
 from common import plotting
 from common.contract import load_domain, validate
-from common.models import kmeans_selection, lag_matrix, rf_lag_eval, trend_and_naive_eval
+from common.models import (class_metrics, classifiers, confusion_frame, cv_classify, kmeans_selection,
+                           lag_matrix, rf_lag_eval, trend_and_naive_eval)
 
 OUT = config.OUTPUTS / "combined"
 
@@ -135,6 +136,7 @@ def make_periods(index: pd.Series, scores: pd.DataFrame):
                             spread[hidden].map(dict(enumerate(config.PERIOD_NAMES))).rename("spreading"))
     confusion = confusion.reindex(index=config.PERIOD_NAMES, columns=config.PERIOD_NAMES, fill_value=0)
     periods = pd.concat([index, labels, known.replace(-1, np.nan).rename("known_label"), spread], axis=1)
+    periods.attrs["spreading_proba"] = ls.label_distributions_
     return periods, confusion, agree, int((~hidden).sum()), int(hidden.sum())
 
 
@@ -194,6 +196,63 @@ def run_scenarios(tables, metas, index, bounds, periods):
         })
         paths[name] = proj
     return pd.DataFrame(rows), pd.DataFrame(paths)
+
+
+# ----------------------------------------------------------- classification
+def classify_periods(scores: pd.DataFrame, periods: pd.DataFrame, feat: pd.DataFrame):
+    """Classification view of the periods, with confusion matrices and the lab metrics.
+
+    a) label spreading on the hidden years (semi-supervised, 14 known years)
+    b) KNN, SVM and Random Forest classify each year's period from its four domain
+       scores, with stratified 5-fold cross-validation (supervised, all labels)
+    c) the same classifiers forecast next year's period from the indicators of the
+       previous two years, trained on 1961-2015 and tested on 2016-2024, against
+       persistence (repeat last year's period) and the majority class
+    """
+    labels, names = [0, 1, 2], config.PERIOD_NAMES
+    y = periods["kmeans"].values
+    rows, cms = [], {}
+    roc = {"Crisis vs other periods": {}, "Stressed vs other periods": {}}
+
+    hidden = periods["known_label"].isna().values
+    proba = periods.attrs["spreading_proba"]
+    m = class_metrics(y[hidden], periods["spreading"].values[hidden], labels, proba[hidden])
+    rows.append({"task": "Periods, hidden years (semi-supervised)", "model": "Label spreading", **m})
+    cms["Label spreading (52 hidden years)"] = confusion_frame(y[hidden], periods["spreading"].values[hidden], labels, names)
+    roc["Crisis vs other periods"]["Label spreading"] = (y[hidden] == 2, proba[hidden][:, 2])
+    roc["Stressed vs other periods"]["Label spreading"] = (y[hidden] == 1, proba[hidden][:, 1])
+
+    for name, (pred, pr) in cv_classify(scores.values, y, labels, folds=5).items():
+        rows.append({"task": "Periods from domain scores (5-fold CV)", "model": name,
+                     **class_metrics(y, pred, labels, pr)})
+        cms[f"{name}, 5-fold CV"] = confusion_frame(y, pred, labels, names)
+        roc["Crisis vs other periods"][name] = (y == 2, pr[:, 2])
+        roc["Stressed vs other periods"][name] = (y == 1, pr[:, 1])
+
+    data = lag_matrix(feat).join(periods["kmeans"].rename("y")).dropna()
+    train, test = data.loc[:config.TRAIN_END], data.loc[config.TRAIN_END + 1:]
+    X_cols = [c for c in data.columns if c != "y"]
+    yt = test["y"].astype(int).values
+    for name, model in classifiers().items():
+        model.fit(train[X_cols], train["y"].astype(int))
+        pred = model.predict(test[X_cols])
+        pr = np.zeros((len(test), 3))
+        pr[:, model.classes_.astype(int)] = model.predict_proba(test[X_cols])
+        rows.append({"task": "Next year's period (test 2016-2024)", "model": name,
+                     **class_metrics(yt, pred, labels, pr)})
+        if name == "Random Forest":
+            cms["Random Forest, next year (2016-2024)"] = confusion_frame(yt, pred, labels, names)
+    persist = periods["kmeans"].shift(1).loc[test.index].astype(int).values
+    rows.append({"task": "Next year's period (test 2016-2024)", "model": "Naive: last year's period",
+                 **class_metrics(yt, persist, labels)})
+    cms["Last year's period, next year (2016-2024)"] = confusion_frame(yt, persist, labels, names)
+    majority = int(train["y"].mode().iloc[0])
+    rows.append({"task": "Next year's period (test 2016-2024)", "model": "Naive: most common period",
+                 **class_metrics(yt, np.full(len(yt), majority), labels)})
+
+    table = pd.DataFrame(rows)
+    long = pd.concat({k: v.stack() for k, v in cms.items()}, names=["panel", "true", "predicted"]).rename("count")
+    return table, cms, roc, long
 
 
 # --------------------------------------------------------------- evaluation
@@ -290,6 +349,15 @@ def main():
     proj.to_csv(OUT / "scenarios.csv", index_label="year")
 
     errors, importance, _ = evaluate(tables, metas, index, scores)
+    feat = pd.concat({ind["name"]: tables[d][f"{ind['name']}_z"] for d in config.DOMAINS
+                      for ind in metas[d]["indicators"] if not ind["aux"]}, axis=1)
+    cls_table, cms, roc, cms_long = classify_periods(scores, periods, feat)
+    cls_table.to_csv(OUT / "classification_metrics.csv", index=False)
+    cms_long.to_csv(OUT / "confusion_matrices.csv")
+    keep = ["Label spreading (52 hidden years)", "Random Forest, 5-fold CV",
+            "Random Forest, next year (2016-2024)", "Last year's period, next year (2016-2024)"]
+    plotting.confusion_grid({k: cms[k] for k in keep if k in cms}, OUT / "fig6_confusion_matrices.png")
+    plotting.roc_plot(roc, OUT / "fig7_roc.png")
     errors.to_csv(OUT / "test_errors.csv", index=False)
     importance.rename("importance").head(10).to_csv(OUT / "rf_importance.csv", index_label="feature")
 
@@ -308,6 +376,7 @@ def main():
         "scenarios": scen_summary.to_dict(orient="records"),
         "best_full_index_model": errors[errors.target == "Full index"].sort_values("MAE").iloc[0].to_dict(),
         "top_rf_features": importance.head(4).round(3).to_dict(),
+        "classification": cls_table.round(4).to_dict(orient="records"),
     }
     sources = domain_sources(metas)
     summary["domain_sources"] = sources.set_index("domain")[["source", "final"]].to_dict(orient="index")
@@ -320,6 +389,7 @@ def main():
     print(f"Label spreading: {n_known} known, {n_hidden} hidden, "
           f"agreement with K-means {agree:.0%}")
     print(scen_summary.to_string(index=False))
+    print(cls_table[["task", "model", "accuracy", "f1", "roc_auc"]].round(2).to_string(index=False))
     if not summary["all_domains_final"]:
         prov = [d for d, v in summary["domain_sources"].items() if not v["final"]]
         print(f"\nPROVISIONAL: {prov} come from reference runs, not their owners' submissions. "

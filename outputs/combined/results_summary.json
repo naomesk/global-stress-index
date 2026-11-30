@@ -65,6 +65,107 @@
     "temp_anomaly_lag2": 0.12,
     "owid_co2_per_capita_lag1": 0.116
   },
+  "classification": [
+    {
+      "task": "Periods, hidden years (semi-supervised)",
+      "model": "Label spreading",
+      "accuracy": 0.8654,
+      "precision": 0.7731,
+      "recall": 0.83,
+      "f1": 0.7818,
+      "specificity": 0.9208,
+      "roc_auc": 0.942,
+      "n": 52
+    },
+    {
+      "task": "Periods from domain scores (5-fold CV)",
+      "model": "KNN (k = 5)",
+      "accuracy": 0.8939,
+      "precision": 0.9061,
+      "recall": 0.7143,
+      "f1": 0.7432,
+      "specificity": 0.9173,
+      "roc_auc": 0.974,
+      "n": 66
+    },
+    {
+      "task": "Periods from domain scores (5-fold CV)",
+      "model": "SVM (RBF kernel)",
+      "accuracy": 0.9394,
+      "precision": 0.8896,
+      "recall": 0.8571,
+      "f1": 0.8718,
+      "specificity": 0.9657,
+      "roc_auc": 0.9925,
+      "n": 66
+    },
+    {
+      "task": "Periods from domain scores (5-fold CV)",
+      "model": "Random Forest",
+      "accuracy": 0.9545,
+      "precision": 0.962,
+      "recall": 0.881,
+      "f1": 0.9134,
+      "specificity": 0.9618,
+      "roc_auc": 0.9826,
+      "n": 66
+    },
+    {
+      "task": "Next year's period (test 2016-2024)",
+      "model": "KNN (k = 5)",
+      "accuracy": 0.4444,
+      "precision": 0.1481,
+      "recall": 0.3333,
+      "f1": 0.2051,
+      "specificity": 0.6667,
+      "roc_auc": 0.3,
+      "n": 9
+    },
+    {
+      "task": "Next year's period (test 2016-2024)",
+      "model": "SVM (RBF kernel)",
+      "accuracy": 0.4444,
+      "precision": 0.1481,
+      "recall": 0.3333,
+      "f1": 0.2051,
+      "specificity": 0.6667,
+      "roc_auc": 0.1833,
+      "n": 9
+    },
+    {
+      "task": "Next year's period (test 2016-2024)",
+      "model": "Random Forest",
+      "accuracy": 0.4444,
+      "precision": 0.1481,
+      "recall": 0.3333,
+      "f1": 0.2051,
+      "specificity": 0.6667,
+      "roc_auc": 0.5375,
+      "n": 9
+    },
+    {
+      "task": "Next year's period (test 2016-2024)",
+      "model": "Naive: last year's period",
+      "accuracy": 0.7778,
+      "precision": 0.5167,
+      "recall": 0.5833,
+      "f1": 0.5463,
+      "specificity": 0.8667,
+      "roc_auc": NaN,
+      "n": 9
+    },
+    {
+      "task": "Next year's period (test 2016-2024)",
+      "model": "Naive: most common period",
+      "accuracy": 0.4444,
+      "precision": 0.1481,
+      "recall": 0.3333,
+      "f1": 0.2051,
+      "specificity": 0.6667,
+      "roc_auc": NaN,
+      "n": 9
+    }
+  ],
   "domain_sources": {
     "climate": {
       "source": "teammate submission, converted from climate_full_cleaned.csv",

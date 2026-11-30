@@ -3,6 +3,8 @@
 All evaluation is time-based: train on years <= TRAIN_END, test on later years,
 never shuffled.
 """
+import warnings
+
 import numpy as np
 import pandas as pd
 from sklearn.cluster import KMeans
@@ -10,6 +12,9 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import silhouette_score
 
 import config
+
+# scikit-learn 1.9 announces that SVC(probability=True) will change in a later version; results are unaffected.
+warnings.filterwarnings("ignore", message=".*probability.*", category=FutureWarning)
 
 
 def mae(y, p) -> float:
@@ -115,3 +120,65 @@ def run_domain_models(domain: str, table: pd.DataFrame, meta: dict, outdir):
         "best_k_by_silhouette": int(ksel.loc[ksel.silhouette.idxmax(), "k"]),
         "extreme_years": [int(y) for y in extreme.index],
     }
+
+
+# ------------------------------------------------------- classification metrics
+def class_metrics(y_true, y_pred, labels, proba=None) -> dict:
+    """Accuracy, macro precision / recall / F1 / specificity and one-vs-rest ROC AUC.
+
+    labels  all class codes in order (the columns of `proba`).
+    proba   optional (n, len(labels)) class probabilities or scores; ROC AUC is the
+            mean over the classes that have both positive and negative examples.
+    Macro averages are over the classes present in y_true or y_pred.
+    """
+    from sklearn.metrics import accuracy_score, confusion_matrix, precision_recall_fscore_support, roc_auc_score
+    y_true, y_pred = np.asarray(y_true), np.asarray(y_pred)
+    present = [c for c in labels if c in set(y_true) | set(y_pred)]
+    p, r, f, _ = precision_recall_fscore_support(y_true, y_pred, labels=present, average="macro", zero_division=0)
+    cm = confusion_matrix(y_true, y_pred, labels=present)
+    spec = []
+    for i in range(len(present)):
+        tn = cm.sum() - cm[i, :].sum() - cm[:, i].sum() + cm[i, i]
+        fp = cm[:, i].sum() - cm[i, i]
+        spec.append(tn / (tn + fp) if tn + fp else np.nan)
+    auc = np.nan
+    if proba is not None:
+        proba = np.asarray(proba, dtype=float)
+        aucs = [roc_auc_score(y_true == c, proba[:, j]) for j, c in enumerate(labels)
+                if 0 < (y_true == c).sum() < len(y_true)]
+        auc = float(np.mean(aucs)) if aucs else np.nan
+    return {"accuracy": float(accuracy_score(y_true, y_pred)), "precision": float(p), "recall": float(r),
+            "f1": float(f), "specificity": float(np.nanmean(spec)), "roc_auc": auc, "n": int(len(y_true))}
+
+
+def confusion_frame(y_true, y_pred, labels, names) -> pd.DataFrame:
+    from sklearn.metrics import confusion_matrix
+    cm = confusion_matrix(np.asarray(y_true), np.asarray(y_pred), labels=labels)
+    return pd.DataFrame(cm, index=pd.Index(names, name="true"), columns=pd.Index(names, name="predicted"))
+
+
+def classifiers(seed: int = config.SEED) -> dict:
+    """The three supervised classifiers used throughout (KNN and SVM on standardized inputs)."""
+    from sklearn.ensemble import RandomForestClassifier
+    from sklearn.neighbors import KNeighborsClassifier
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+    from sklearn.svm import SVC
+    return {"KNN (k = 5)": make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5)),
+            "SVM (RBF kernel)": make_pipeline(StandardScaler(), SVC(probability=True, random_state=seed)),
+            "Random Forest": RandomForestClassifier(n_estimators=config.RF_TREES, random_state=seed, n_jobs=1)}
+
+
+def cv_classify(X, y, labels, folds: int, seed: int = config.SEED):
+    """Stratified k-fold predictions and class probabilities for each classifier.
+
+    Returns {model: (predictions, probabilities with columns in `labels` order)}.
+    """
+    from sklearn.model_selection import StratifiedKFold, cross_val_predict
+    cv = StratifiedKFold(n_splits=folds, shuffle=True, random_state=seed)
+    out = {}
+    for name, model in classifiers(seed).items():
+        pred = cross_val_predict(model, X, y, cv=cv)
+        proba = cross_val_predict(model, X, y, cv=cv, method="predict_proba")
+        out[name] = (pred, proba)
+    return out

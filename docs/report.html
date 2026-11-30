@@ -22,7 +22,7 @@
   </nav>
 </header>
 <div class="paper">
-<aside class="toc" aria-label="Contents"><p>Contents</p><ol><li class="l1"><a href="#abstract">Abstract</a></li><li class="l1"><a href="#introduction">Introduction</a></li><li class="l2"><a href="#background">Background</a></li><li class="l2"><a href="#problem-statement-and-challenges">Problem Statement and Challenges</a></li><li class="l2"><a href="#existing-solutions-and-limitations">Existing Solutions and Limitations</a></li><li class="l2"><a href="#our-contributions">Our Contributions</a></li><li class="l1"><a href="#related-works">Related Works</a></li><li class="l1"><a href="#proposed-methodology">Proposed Methodology</a></li><li class="l2"><a href="#data">Data</a></li><li class="l2"><a href="#preprocessing">Preprocessing</a></li><li class="l2"><a href="#building-the-global-stress-index">Building the Global Stress Index</a></li><li class="l2"><a href="#periods-and-label-spreading">Periods and Label Spreading</a></li><li class="l2"><a href="#trend-fits-and-scenarios">Trend Fits and Scenarios</a></li><li class="l2"><a href="#evaluation">Evaluation</a></li><li class="l2"><a href="#disasters-and-pandemic-module">Disasters and Pandemic Module</a></li><li class="l2"><a href="#software-and-reproducibility">Software and Reproducibility</a></li><li class="l1"><a href="#experiments-and-result-analysis">Experiments and Result Analysis</a></li><li class="l2"><a href="#the-global-stress-index">The Global Stress Index</a></li><li class="l2"><a href="#calm-stressed-and-crisis-periods">Calm, Stressed, and Crisis Periods</a></li><li class="l2"><a href="#forecast-scenarios-to-2100">Forecast Scenarios to 2100</a></li><li class="l2"><a href="#model-evaluation">Model Evaluation</a></li><li class="l2"><a href="#which-indicators-matter">Which Indicators Matter</a></li><li class="l2"><a href="#climate-module">Climate Module</a></li><li class="l2"><a href="#mortality-module">Mortality Module</a></li><li class="l2"><a href="#disasters-and-pandemic-module-1">Disasters and Pandemic Module</a></li><li class="l1"><a href="#discussion">Discussion</a></li><li class="l2"><a href="#interpretation-of-the-index">Interpretation of the Index</a></li><li class="l2"><a href="#comparison-with-earlier-work">Comparison With Earlier Work</a></li><li class="l2"><a href="#limitations">Limitations</a></li><li class="l1"><a href="#conclusion">Conclusion</a></li><li class="l2"><a href="#future-work">Future Work</a></li><li class="l1"><a href="#references">References</a></li><li class="l1"><a href="#appendix-a">Appendix A</a></li></ol></aside>
+<aside class="toc" aria-label="Contents"><p>Contents</p><ol><li class="l1"><a href="#abstract">Abstract</a></li><li class="l1"><a href="#introduction">Introduction</a></li><li class="l2"><a href="#background">Background</a></li><li class="l2"><a href="#problem-statement-and-challenges">Problem Statement and Challenges</a></li><li class="l2"><a href="#existing-solutions-and-limitations">Existing Solutions and Limitations</a></li><li class="l2"><a href="#our-contributions">Our Contributions</a></li><li class="l1"><a href="#related-works">Related Works</a></li><li class="l1"><a href="#proposed-methodology">Proposed Methodology</a></li><li class="l2"><a href="#data">Data</a></li><li class="l2"><a href="#preprocessing">Preprocessing</a></li><li class="l2"><a href="#building-the-global-stress-index">Building the Global Stress Index</a></li><li class="l2"><a href="#periods-and-label-spreading">Periods and Label Spreading</a></li><li class="l2"><a href="#trend-fits-and-scenarios">Trend Fits and Scenarios</a></li><li class="l2"><a href="#evaluation">Evaluation</a></li><li class="l2"><a href="#classification-and-metrics">Classification and Metrics</a></li><li class="l2"><a href="#disasters-and-pandemic-module">Disasters and Pandemic Module</a></li><li class="l2"><a href="#software-and-reproducibility">Software and Reproducibility</a></li><li class="l1"><a href="#experiments-and-result-analysis">Experiments and Result Analysis</a></li><li class="l2"><a href="#the-global-stress-index">The Global Stress Index</a></li><li class="l2"><a href="#calm-stressed-and-crisis-periods">Calm, Stressed, and Crisis Periods</a></li><li class="l2"><a href="#forecast-scenarios-to-2100">Forecast Scenarios to 2100</a></li><li class="l2"><a href="#model-evaluation">Model Evaluation</a></li><li class="l2"><a href="#which-indicators-matter">Which Indicators Matter</a></li><li class="l2"><a href="#classification-results">Classification Results</a></li><li class="l2"><a href="#climate-module">Climate Module</a></li><li class="l2"><a href="#mortality-module">Mortality Module</a></li><li class="l2"><a href="#disasters-and-pandemic-module-1">Disasters and Pandemic Module</a></li><li class="l1"><a href="#discussion">Discussion</a></li><li class="l2"><a href="#interpretation-of-the-index">Interpretation of the Index</a></li><li class="l2"><a href="#comparison-with-earlier-work">Comparison With Earlier Work</a></li><li class="l2"><a href="#limitations">Limitations</a></li><li class="l1"><a href="#conclusion">Conclusion</a></li><li class="l2"><a href="#future-work">Future Work</a></li><li class="l1"><a href="#references">References</a></li><li class="l1"><a href="#appendix-a">Appendix A</a></li></ol></aside>
 <main id="main" class="article">
 <div class="titleblock">
 <h1 class="title">End of the World: A Global Stress Index and Peak Forecasting</h1>
@@ -44,17 +44,21 @@ was also high in 1959–1961, when mortality and recorded disaster deaths
 were high. A closer analysis of the disaster and pandemic data with
 supervised, unsupervised and semi-supervised methods showed that K-means
 and an Isolation Forest agree on the extreme years, and that the number
-of reported disasters does not predict their death toll. Projected to
-2100 under optimistic, baseline and pessimistic climate scenarios, the
-index did not peak: it reached about 51, 86 and 120 points on a 0–100
-historical scale, and first reached crisis level in about 2085
-(baseline) and 2065 (pessimistic), but not before 2100 (optimistic). On
-the 2016–2024 test years, our regression and Random Forest models did
-not clearly beat naive guesses, because the test window contains the
-only pandemic. The project is a data-driven hypothesis, not a prediction
-of a real “end of the world.”</p>
+of reported disasters does not predict their death toll. Scored with
+confusion matrices, accuracy, precision, recall and F1, supervised KNN,
+SVM and Random Forest classifiers recovered the periods with 89–95%
+cross-validated accuracy. Projected to 2100 under optimistic, baseline
+and pessimistic climate scenarios, the index did not peak: it reached
+about 51, 86 and 120 points on a 0–100 historical scale, and first
+reached crisis level in about 2085 (baseline) and 2065 (pessimistic),
+but not before 2100 (optimistic). On the 2016–2024 test years, our
+regression and Random Forest models did not clearly beat naive guesses,
+because the test window contains the only pandemic. The project is a
+data-driven hypothesis, not a prediction of a real “end of the
+world.”</p>
 <p><em>Keywords:</em> global stress index, PCA, K-means, label
-spreading, Isolation Forest, self-training, forecasting, scenarios</p>
+spreading, Isolation Forest, self-training, classification metrics,
+forecasting, scenarios</p>
 <h1 class="sec" id="introduction">Introduction</h1>
 <p>Global stress is rising on several fronts at once, yet each front is
 usually measured on its own. This project builds one yearly index from
@@ -172,7 +176,10 @@ predictions and rank the importance of input variables. Isolation Forest
 (Liu et al., 2008) flags unusual observations by how quickly random
 splits isolate them, without labels. Self-training (Yarowsky, 1995)
 repeatedly adds a classifier’s most confident predictions on unlabelled
-data to its training set.</p>
+data to its training set. K-nearest neighbours (Cover &amp; Hart, 1967)
+and support vector machines (Cortes &amp; Vapnik, 1995) are standard
+supervised classifiers, and ROC analysis (Fawcett, 2006) evaluates how
+well a classifier’s scores rank one class above the others.</p>
 <p><strong>Forecast Evaluation.</strong> Forecasting textbooks recommend
 testing a model on a later period and comparing it with simple
 benchmarks such as the mean and the last observed value (Hyndman &amp;
@@ -393,6 +400,34 @@ the prediction for the
 test years, the two error measures are given in Equations 9 and 10.</p>
 <div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>A</mi><mi>E</mi><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><msubsup><mo>∑</mo><mi>t</mi><mrow></mrow></msubsup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>y</mi><mi>t</mi></msub><mo>−</mo><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>t</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">MAE = \frac{1}{n}\sum_{t}^{}\left| y_{t} - {\widehat{y}}_{t} \right|</annotation></semantics></math><span class="eqno">(9)</span></div>
 <div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>M</mi><mi>S</mi><mi>E</mi><mo>=</mo><msqrt><mrow><mfrac><mn>1</mn><mi>n</mi></mfrac><msubsup><mo>∑</mo><mi>t</mi><mrow></mrow></msubsup><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>y</mi><mi>t</mi></msub><mo>−</mo><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">RMSE = \sqrt{\frac{1}{n}\sum_{t}^{}\left( y_{t} - {\widehat{y}}_{t} \right)^{2}}</annotation></semantics></math><span class="eqno">(10)</span></div>
+<h2 id="classification-and-metrics">Classification and Metrics</h2>
+<p>Where the outputs are classes (the calm, stressed and crisis periods,
+and the clusters of the disaster and pandemic module), we also evaluated
+the predictions as a classification, as in our laboratory work. For each
+method we report a confusion matrix (true classes in rows, predicted
+classes in columns) and five scores: accuracy, the share of correct
+predictions; precision, TP / (TP + FP), the share of predictions of a
+class that are correct; recall or sensitivity, TP / (TP + FN), the share
+of a class that is found; the F1-score, 2 × precision × recall /
+(precision + recall); and specificity, TN / (TN + FP), the share of the
+other classes correctly not assigned to a class. Precision, recall, F1
+and specificity are averaged over the classes with equal weight (macro
+average), so the small crisis class counts as much as the large calm
+class. The area under the ROC curve (AUC) measures how well a method’s
+class probabilities rank the years of each class above the others (one
+class against the rest, averaged over classes): 0.5 is chance and 1 is
+perfect. The forecasts of continuous scores (<a href="#table-5">Table 5</a>) are regressions
+and keep MAE and RMSE.</p>
+<p>Three supervised classifiers were added: K-nearest neighbours (KNN,
+<em>k</em> = 5), a support vector machine (SVM) with a radial basis
+function kernel, and a Random Forest classifier (300 trees); KNN and the
+SVM received standardized inputs. They were used in two ways. First,
+they learned each year’s period from its four domain scores with
+stratified 5-fold cross-validation, the supervised counterpart of label
+spreading, which sees only 14 labels. Second, they forecast next year’s
+period from the indicators of the previous two years, trained on
+1961–2015 and tested on 2016–2024, against two naive guesses: last
+year’s period and the most common period.</p>
 <h2 id="disasters-and-pandemic-module">Disasters and Pandemic
 Module</h2>
 <p>The disaster and pandemic data were analysed in more depth with all
@@ -426,6 +461,12 @@ hidden years. Both ran twice: on the two death-rate indicators, which
 checks the clusters, and on the deaths per million of each disaster
 type, which asks whether the kind of disaster alone identifies a
 major-disaster year.</p>
+<p><strong>Classification.</strong> The semi-supervised labels were
+scored with the metrics above on the hidden years, and KNN, the SVM and
+a Random Forest learned the same clusters from all labelled years with
+stratified 4-fold cross-validation (the pandemic cluster has four
+years). The Isolation Forest was scored against the |z| &gt; 2 rule as
+the reference.</p>
 <h2 id="software-and-reproducibility">Software and Reproducibility</h2>
 <p>The analysis is a modular Python pipeline (Appendix A, <a href="#table-A1">Table A1</a>).
 Each of the three team members cleaned the raw data for one part of the
@@ -726,6 +767,151 @@ carry most of the importance, and the death rate adds little (0.044 at
 best). This ranking should be read with care: the index is built from
 the same indicators, so the ranking is partly circular, and with 66 rows
 the importances are not stable.</p>
+<h2 id="classification-results">Classification Results</h2>
+<p><a href="#table-6">Table 6</a> scores the period labels as a classification. Label
+spreading, from only 14 known years, reached 87% accuracy on the 52
+hidden years (macro F1 0.78, ROC AUC 0.94). The supervised classifiers,
+which see the labels of the other folds, did better: the Random Forest
+reached 95% accuracy (macro F1 0.91), the SVM 94% and KNN 89%. Every
+method found every calm year; the errors are in the small stressed and
+crisis classes, which is why macro F1 is lower than accuracy (<a href="#figure-6">Figure 6</a>).
+KNN, for example, labelled five of the seven crisis years as calm or
+stressed.</p>
+<figure class="table" id="table-6"><figcaption><b>Table 6</b><span>Classification Metrics for the Calm, Stressed and Crisis
+Periods</span></figcaption><div class="scroll"><table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 17%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 9%" />
+<col style="width: 6%" />
+<col style="width: 13%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>Method</th>
+<th>Accuracy</th>
+<th>Precision</th>
+<th>Recall</th>
+<th>F1</th>
+<th>Specificity</th>
+<th>ROC AUC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Periods, 52 hidden years</td>
+<td>Label spreading</td>
+<td>0.87</td>
+<td>0.77</td>
+<td>0.83</td>
+<td>0.78</td>
+<td>0.92</td>
+<td>0.94</td>
+</tr>
+<tr class="even">
+<td>Periods, 5-fold CV</td>
+<td>KNN</td>
+<td>0.89</td>
+<td>0.91</td>
+<td>0.71</td>
+<td>0.74</td>
+<td>0.92</td>
+<td>0.97</td>
+</tr>
+<tr class="odd">
+<td>Periods, 5-fold CV</td>
+<td>SVM</td>
+<td>0.94</td>
+<td>0.89</td>
+<td>0.86</td>
+<td>0.87</td>
+<td>0.97</td>
+<td>0.99</td>
+</tr>
+<tr class="even">
+<td>Periods, 5-fold CV</td>
+<td>Random Forest</td>
+<td>0.95</td>
+<td>0.96</td>
+<td>0.88</td>
+<td>0.91</td>
+<td>0.96</td>
+<td>0.98</td>
+</tr>
+<tr class="odd">
+<td>Next year, 2016–2024</td>
+<td>KNN</td>
+<td>0.44</td>
+<td>0.15</td>
+<td>0.33</td>
+<td>0.21</td>
+<td>0.67</td>
+<td>0.30</td>
+</tr>
+<tr class="even">
+<td>Next year, 2016–2024</td>
+<td>SVM</td>
+<td>0.44</td>
+<td>0.15</td>
+<td>0.33</td>
+<td>0.21</td>
+<td>0.67</td>
+<td>0.18</td>
+</tr>
+<tr class="odd">
+<td>Next year, 2016–2024</td>
+<td>Random Forest</td>
+<td>0.44</td>
+<td>0.15</td>
+<td>0.33</td>
+<td>0.21</td>
+<td>0.67</td>
+<td>0.54</td>
+</tr>
+<tr class="even">
+<td>Next year, 2016–2024</td>
+<td>Naive: last year’s period</td>
+<td>0.78</td>
+<td>0.52</td>
+<td>0.58</td>
+<td>0.55</td>
+<td>0.87</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td>Next year, 2016–2024</td>
+<td>Naive: most common period</td>
+<td>0.44</td>
+<td>0.15</td>
+<td>0.33</td>
+<td>0.21</td>
+<td>0.67</td>
+<td>–</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p><em>Note.</em> Precision, recall, F1-score and specificity are macro
+averages over the classes; ROC AUC is one class against the rest,
+averaged. The naive guesses give no probabilities, so they have no
+AUC.</p>
+<figure class="figure" id="figure-6"><figcaption><b>Figure 6</b><span>Confusion Matrices for the Periods: Label Spreading, the
+Cross-Validated Random Forest, and the Two Forecasts of Next Year’s
+Period</span></figcaption><img src="figures/fig6.png" alt="Four confusion matrices of true against predicted periods, with accuracy above each" loading="lazy"></figure>
+<p>Forecasting next year’s period failed in the same way as the
+regression forecasts. Trained on 1961–2015, which holds a single crisis
+year, all three classifiers predicted calm for every test year (44%
+accuracy, macro F1 0.21), and simply repeating last year’s period did
+better (78%), because it carries the pandemic forward from 2020 to
+2021–2023. <a href="#figure-7">Figure 7</a> shows the ROC curves of the cross-validated
+classifiers and label spreading: crisis years are separated almost
+perfectly (AUC 0.98 to 1.00), stressed years less well (AUC 0.91 to
+0.98).</p>
+<figure class="figure" id="figure-7"><figcaption><b>Figure 7</b><span>ROC Curves for Crisis Years (Left) and Stressed Years (Right)
+Against the Other Periods</span></figcaption><img src="figures/fig7.png" alt="Two ROC plots of true positive rate against false positive rate for label spreading, KNN, SVM and Random Forest" loading="lazy"></figure>
 <h2 id="climate-module">Climate Module</h2>
 <p>The climate data were cleaned from three sources into one yearly
 table: the NASA GISTEMP annual temperature anomaly (January–December
@@ -787,7 +973,7 @@ the recorded deaths, droughts 31%, earthquakes and volcanoes 15%, storms
 tenfold, from 39 in 1960 to 385 in 2000 and 396 in 2020, while deaths
 per million fell, so reporting improved much faster than disasters
 became deadlier.</p>
-<p>The supervised results were mixed (<a href="#table-6">Table 6</a>). For the disaster score,
+<p>The supervised results were mixed (<a href="#table-7">Table 7</a>). For the disaster score,
 the Random Forest on the previous two years was the only model that beat
 the naive guesses (MAE 0.46 against 0.54 for repeating the last value);
 every trend did worse. For the pandemic score, every model predicted no
@@ -798,7 +984,7 @@ Storms (importance 0.26) and extreme temperatures (0.24) carried the
 most weight, but the number of events says little about how many people
 die, because one earthquake or drought can kill more people than
 hundreds of floods.</p>
-<figure class="table" id="table-6"><figcaption><b>Table 6</b><span>Supervised Test Errors in the Disaster and Pandemic Module,
+<figure class="table" id="table-7"><figcaption><b>Table 7</b><span>Supervised Test Errors in the Disaster and Pandemic Module,
 2016–2024</span></figcaption><div class="scroll"><table>
 <colgroup>
 <col style="width: 27%" />
@@ -887,7 +1073,7 @@ hundreds of floods.</p>
 and in log(1 + deaths per million) for disaster deaths. Every pandemic
 model predicted no pandemic, because the training years contain
 none.</p>
-<p>K-means on the two scores separated three clear groups (<a href="#figure-6">Figure 6</a>): 46
+<p>K-means on the two scores separated three clear groups (<a href="#figure-8">Figure 8</a>): 46
 ordinary years, 16 major-disaster years and the 4 pandemic years
 2020–2023. With <em>k</em> = 2 (silhouette 0.725) K-means only split off
 the pandemic years, so we kept <em>k</em> = 3 (silhouette 0.664). The
@@ -901,12 +1087,12 @@ four pandemic years. The two methods agree on the most extreme disaster
 years; the Isolation Forest also flags 1970 and 2010, which stand out in
 the type profile (a cyclone and an earthquake) more than in the
 total.</p>
-<figure class="figure" id="figure-6"><figcaption><b>Figure 6</b><span>K-Means Clusters of the Disaster and Pandemic Scores (Left) and
-the Disaster Score by Year (Right)</span></figcaption><img src="figures/fig6.png" alt="Scatter of disaster score against pandemic score with ordinary, major-disaster and pandemic clusters, and the disaster score by year coloured by cluster" loading="lazy"></figure>
+<figure class="figure" id="figure-8"><figcaption><b>Figure 8</b><span>K-Means Clusters of the Disaster and Pandemic Scores (Left) and
+the Disaster Score by Year (Right)</span></figcaption><img src="figures/fig8.png" alt="Scatter of disaster score against pandemic score with ordinary, major-disaster and pandemic clusters, and the disaster score by year coloured by cluster" loading="lazy"></figure>
 <p>From 15 known years (10 ordinary, 4 major-disaster and 1 pandemic
 year), self-training on the two death-rate indicators recovered 46 of
-the 51 hidden labels (90%) and label spreading 44 (86%) (<a href="#table-7">Table 7</a>, Figure
-7). The two methods fail in opposite places. Label spreading labelled
+the 51 hidden labels (90%) and label spreading 44 (86%) (<a href="#table-8">Table 8</a>, Figure
+9). The two methods fail in opposite places. Label spreading labelled
 the six most extreme years, 1959–1961 and 1965–1967, as ordinary: they
 are more extreme than any known year, so in the neighbour graph no label
 reaches them. Self-training draws a straight boundary, which handles
@@ -916,7 +1102,7 @@ alone, both methods recovered only about half of the hidden
 major-disaster years, because these years do not share a type: they
 include floods (1959–1961), droughts (1965–1967 and 1983–1985), cyclones
 (1970, 1991 and 2008) and earthquakes (1976, 2004 and 2010).</p>
-<figure class="table" id="table-7"><figcaption><b>Table 7</b><span>Semi-Supervised Labels Compared With K-Means on the 51 Hidden
+<figure class="table" id="table-8"><figcaption><b>Table 8</b><span>Semi-Supervised Labels Compared With K-Means on the 51 Hidden
 Years</span></figcaption><div class="scroll"><table>
 <colgroup>
 <col style="width: 25%" />
@@ -973,8 +1159,162 @@ Years</span></figcaption><div class="scroll"><table>
 </table></div></figure>
 <p><em>Note.</em> The last three columns count the hidden years of each
 K-means cluster that the method labelled correctly.</p>
-<figure class="figure" id="figure-7"><figcaption><b>Figure 7</b><span>Semi-Supervised Labels From the Death-Rate Indicators (Circled
-Years Are the Known Seed Years; Crosses Differ From K-Means)</span></figcaption><img src="figures/fig7.png" alt="Disaster score by year coloured by the labels from label spreading (top) and self-training (bottom), with seed years circled" loading="lazy"></figure>
+<figure class="figure" id="figure-9"><figcaption><b>Figure 9</b><span>Semi-Supervised Labels From the Death-Rate Indicators (Circled
+Years Are the Known Seed Years; Crosses Differ From K-Means)</span></figcaption><img src="figures/fig9.png" alt="Disaster score by year coloured by the labels from label spreading (top) and self-training (bottom), with seed years circled" loading="lazy"></figure>
+<p><a href="#table-9">Table 9</a> scores the module’s labels with the same metrics. On the
+death-rate indicators, self-training reached a macro F1 of 0.89 and
+label spreading 0.85 on the hidden years, while the supervised
+classifiers that learn from all labelled years were almost perfect
+(Random Forest 100% accuracy, KNN and SVM 98%). On the disaster-type
+profile alone every method was weaker, and the gap is in recall: the
+classifiers rarely call an ordinary year a major disaster (precision
+0.95 to 0.96) but miss many major-disaster years (<a href="#figure-10">Figure 10</a>). Taking the
+|z| &gt; 2 rule as the reference, the Isolation Forest agreed on 59 of
+66 years (89%): it flagged five of the rule’s ten years and two others
+(1970 and 2010), and its anomaly score ranks the rule’s years well (ROC
+AUC 0.96).</p>
+<figure class="table" id="table-9"><figcaption><b>Table 9</b><span>Classification Metrics in the Disaster and Pandemic
+Module</span></figcaption><div class="scroll"><table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 17%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 9%" />
+<col style="width: 6%" />
+<col style="width: 13%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Features</th>
+<th>Method</th>
+<th>Accuracy</th>
+<th>Precision</th>
+<th>Recall</th>
+<th>F1</th>
+<th>Specificity</th>
+<th>ROC AUC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Death-rate indicators</td>
+<td>Label spreading (hidden years)</td>
+<td>0.86</td>
+<td>0.90</td>
+<td>0.82</td>
+<td>0.85</td>
+<td>0.86</td>
+<td>0.79</td>
+</tr>
+<tr class="even">
+<td>Death-rate indicators</td>
+<td>Self-training (hidden years)</td>
+<td>0.90</td>
+<td>0.96</td>
+<td>0.86</td>
+<td>0.89</td>
+<td>0.89</td>
+<td>1.00</td>
+</tr>
+<tr class="odd">
+<td>Death-rate indicators</td>
+<td>KNN (4-fold CV)</td>
+<td>0.98</td>
+<td>0.99</td>
+<td>0.98</td>
+<td>0.99</td>
+<td>0.98</td>
+<td>1.00</td>
+</tr>
+<tr class="even">
+<td>Death-rate indicators</td>
+<td>SVM (4-fold CV)</td>
+<td>0.98</td>
+<td>0.99</td>
+<td>0.98</td>
+<td>0.99</td>
+<td>0.98</td>
+<td>1.00</td>
+</tr>
+<tr class="odd">
+<td>Death-rate indicators</td>
+<td>Random Forest (4-fold CV)</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr class="even">
+<td>Disaster-type profile</td>
+<td>Label spreading (hidden years)</td>
+<td>0.82</td>
+<td>0.76</td>
+<td>0.70</td>
+<td>0.72</td>
+<td>0.84</td>
+<td>0.92</td>
+</tr>
+<tr class="odd">
+<td>Disaster-type profile</td>
+<td>Self-training (hidden years)</td>
+<td>0.80</td>
+<td>0.54</td>
+<td>0.47</td>
+<td>0.48</td>
+<td>0.79</td>
+<td>0.86</td>
+</tr>
+<tr class="even">
+<td>Disaster-type profile</td>
+<td>KNN (4-fold CV)</td>
+<td>0.86</td>
+<td>0.95</td>
+<td>0.75</td>
+<td>0.81</td>
+<td>0.85</td>
+<td>0.97</td>
+</tr>
+<tr class="odd">
+<td>Disaster-type profile</td>
+<td>SVM (4-fold CV)</td>
+<td>0.94</td>
+<td>0.96</td>
+<td>0.79</td>
+<td>0.85</td>
+<td>0.94</td>
+<td>0.99</td>
+</tr>
+<tr class="even">
+<td>Disaster-type profile</td>
+<td>Random Forest (4-fold CV)</td>
+<td>0.91</td>
+<td>0.96</td>
+<td>0.81</td>
+<td>0.87</td>
+<td>0.90</td>
+<td>0.99</td>
+</tr>
+<tr class="odd">
+<td>Scores and type profile</td>
+<td>Isolation Forest vs |z| &gt; 2 rule</td>
+<td>0.89</td>
+<td>0.81</td>
+<td>0.73</td>
+<td>0.76</td>
+<td>0.73</td>
+<td>0.96</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p><em>Note.</em> The semi-supervised methods are scored on the 51
+hidden years and the cross-validated classifiers on all 66 years. Macro
+averages over the classes; ROC AUC is one class against the rest. For
+the Isolation Forest the |z| &gt; 2 rule is the reference.</p>
+<figure class="figure" id="figure-10"><figcaption><b>Figure 10</b><span>Confusion Matrices in the Disaster and Pandemic Module</span></figcaption><img src="figures/fig10.png" alt="Six confusion matrices for label spreading, self-training, the Random Forest and the Isolation Forest" loading="lazy"></figure>
 <h1 class="sec" id="discussion">Discussion</h1>
 <h2 id="interpretation-of-the-index">Interpretation of the Index</h2>
 <p>The index behaves as its construction implies. Its two highest
@@ -1010,6 +1350,15 @@ most typical years cannot reach years that are more extreme than every
 known year, so the known years should include some extreme ones;
 self-training does not have this problem but misses borderline
 years.</p>
+<p>The classification scores support the same reading. The periods are
+well defined: a Random Forest recovers them with 95% cross-validated
+accuracy, and label spreading from 14 known years comes close (87%),
+which is the practical value of the semi-supervised step when labels are
+scarce. Accuracy alone flatters every method, though, because 45 of the
+66 years are calm; macro F1 and recall show that the errors sit in the
+small stressed and crisis classes. And as with the regression forecasts,
+no classifier forecast next year’s period better than repeating the last
+one.</p>
 <h2 id="comparison-with-earlier-work">Comparison With Earlier Work</h2>
 <p>Unlike the Limits to Growth simulations (Meadows et al., 1972), the
 index is built from observed series and assumes no structural equations,
@@ -1066,7 +1415,10 @@ pandemic data, K-means and an Isolation Forest agreed on the most
 extreme years, and self-training recovered 90% of the clusters from 15
 known years. The forecasting models, however, did not clearly beat naive
 guesses on the index, so we treat the scenarios as projections of trends
-and not as predictions.</p>
+and not as predictions. Scored as classifications, the periods were
+recovered with 95% cross-validated accuracy by a Random Forest, but no
+classifier forecast next year’s period better than repeating the last
+one.</p>
 <h2 id="future-work">Future Work</h2>
 <p>Future work could add the USGS earthquake catalog and air-quality
 data, test other domain weights, model shocks separately from trends
@@ -1083,6 +1435,12 @@ actual “end of the world.”</p>
 <p>Bündnis Entwicklung Hilft &amp; Institute for International Law of
 Peace and Armed Conflict (IFHV). (2025). <em>WorldRiskReport 2025</em>.
 https://ifhv.de/research/projects/WorldRiskReport</p>
+<p>Cortes, C., &amp; Vapnik, V. (1995). Support-vector networks.
+<em>Machine Learning, 20</em>(3), 273–297.
+https://doi.org/10.1007/BF00994018</p>
+<p>Cover, T., &amp; Hart, P. (1967). Nearest neighbor pattern
+classification. <em>IEEE Transactions on Information Theory, 13</em>(1),
+21–27. https://doi.org/10.1109/TIT.1967.1053964</p>
 <p>CRED/UCLouvain. (2026). <em>EM-DAT: The international disasters
 database</em> [Data set]. Centre for Research on the Epidemiology of
 Disasters, Université catholique de Louvain. https://emdat.be/</p>
@@ -1091,6 +1449,9 @@ vulnerability to environmental hazards. <em>Social Science Quarterly,
 84</em>(2), 242–261. https://doi.org/10.1111/1540-6237.8402002</p>
 <p>European Commission, Joint Research Centre. (n.d.). <em>INFORM Risk
 Index</em> [Data set]. https://drmkc.jrc.ec.europa.eu/inform-index</p>
+<p>Fawcett, T. (2006). An introduction to ROC analysis. <em>Pattern
+Recognition Letters, 27</em>(8), 861–874.
+https://doi.org/10.1016/j.patrec.2005.10.010</p>
 <p>GISTEMP Team. (n.d.). <em>GISS surface temperature analysis
 (GISTEMP), version 4</em> [Data set]. NASA Goddard Institute for Space
 Studies. https://data.giss.nasa.gov/gistemp/</p>
@@ -1216,7 +1577,8 @@ without waiting for the others.</p>
 <td>disasters, pandemic</td>
 <td>Log deaths per million; trend fits, naive baselines and Random
 Forest on lags; event-mix Random Forest and linear regression; K-means;
-Isolation Forest; label spreading and self-training</td>
+Isolation Forest; label spreading and self-training; KNN, SVM and Random
+Forest classifiers; confusion matrices and classification metrics</td>
 </tr>
 <tr class="even">
 <td>Climate</td>
@@ -1238,8 +1600,10 @@ baseline, Random Forest and K-means set</td>
 <td>Combining script</td>
 <td>python -m integration.combine</td>
 <td>index, periods, scenarios, test errors, figures</td>
-<td>Index; K-means; label spreading; scenario projection; trend fits and
-Random Forest on the index; integration status of each domain</td>
+<td>Index; K-means; label spreading; KNN, SVM and Random Forest
+classifiers with confusion matrices and classification metrics; scenario
+projection; trend fits and Random Forest on the index; integration
+status of each domain</td>
 </tr>
 </tbody>
 </table></div></figure>

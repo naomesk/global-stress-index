@@ -14,7 +14,9 @@ disasters and pandemic, and writes `outputs/combined/`:
 
 * the index (equal-weight average of the four domain scores, rescaled to 0-100)
 * K-means periods (calm, stressed, crisis) and label spreading as a semi-supervised check
-* trend fits, Random Forest and naive baselines on 2016-2024
+* trend fits, Random Forest and naive baselines on 2016-2024 (MAE, RMSE)
+* KNN, SVM and Random Forest classifiers of the periods (5-fold cross-validation, and next year's period on
+  2016-2024), scored with confusion matrices, accuracy, precision, recall, F1, specificity and ROC AUC
 * scenarios to 2100 (climate trend x 0.5, 1.0, 1.5)
 * `INTEGRATION_STATUS.md`: where each domain came from
 

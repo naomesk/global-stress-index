@@ -56,6 +56,7 @@ make_stub_data.py      synthetic data for testing without downloads
 * K-means: 45 calm, 14 stressed and 7 crisis years. Label spreading from 14 known years recovered 87% of the other 52.
 * No peak before 2100 in any scenario: about 51, 86 and 120 points in 2100; crisis level first reached in about 2085 (baseline) and 2065 (pessimistic).
 * On 2016-2024 the forecasting models did not clearly beat naive guesses, because the test years contain the only pandemic.
+* As classifications: KNN, SVM and Random Forest recover the periods with 89-95% cross-validated accuracy (Random Forest macro F1 0.91, ROC AUC 0.98); none forecasts next year's period better than repeating last year's (44% vs 78%). Confusion matrices and all scores: `outputs/combined/classification_metrics.csv`.
 
 ## Method choices
 

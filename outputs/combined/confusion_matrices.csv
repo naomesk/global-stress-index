@@ -1,0 +1,55 @@
+panel,true,predicted,count
+Label spreading (52 hidden years),calm,calm,34
+Label spreading (52 hidden years),calm,stressed,2
+Label spreading (52 hidden years),calm,crisis,0
+Label spreading (52 hidden years),stressed,calm,2
+Label spreading (52 hidden years),stressed,stressed,6
+Label spreading (52 hidden years),stressed,crisis,3
+Label spreading (52 hidden years),crisis,calm,0
+Label spreading (52 hidden years),crisis,stressed,0
+Label spreading (52 hidden years),crisis,crisis,5
+"KNN (k = 5), 5-fold CV",calm,calm,45
+"KNN (k = 5), 5-fold CV",calm,stressed,0
+"KNN (k = 5), 5-fold CV",calm,crisis,0
+"KNN (k = 5), 5-fold CV",stressed,calm,2
+"KNN (k = 5), 5-fold CV",stressed,stressed,12
+"KNN (k = 5), 5-fold CV",stressed,crisis,0
+"KNN (k = 5), 5-fold CV",crisis,calm,2
+"KNN (k = 5), 5-fold CV",crisis,stressed,3
+"KNN (k = 5), 5-fold CV",crisis,crisis,2
+"SVM (RBF kernel), 5-fold CV",calm,calm,45
+"SVM (RBF kernel), 5-fold CV",calm,stressed,0
+"SVM (RBF kernel), 5-fold CV",calm,crisis,0
+"SVM (RBF kernel), 5-fold CV",stressed,calm,1
+"SVM (RBF kernel), 5-fold CV",stressed,stressed,12
+"SVM (RBF kernel), 5-fold CV",stressed,crisis,1
+"SVM (RBF kernel), 5-fold CV",crisis,calm,0
+"SVM (RBF kernel), 5-fold CV",crisis,stressed,2
+"SVM (RBF kernel), 5-fold CV",crisis,crisis,5
+"Random Forest, 5-fold CV",calm,calm,45
+"Random Forest, 5-fold CV",calm,stressed,0
+"Random Forest, 5-fold CV",calm,crisis,0
+"Random Forest, 5-fold CV",stressed,calm,1
+"Random Forest, 5-fold CV",stressed,stressed,13
+"Random Forest, 5-fold CV",stressed,crisis,0
+"Random Forest, 5-fold CV",crisis,calm,1
+"Random Forest, 5-fold CV",crisis,stressed,1
+"Random Forest, 5-fold CV",crisis,crisis,5
+"Random Forest, next year (2016-2024)",calm,calm,4
+"Random Forest, next year (2016-2024)",calm,stressed,0
+"Random Forest, next year (2016-2024)",calm,crisis,0
+"Random Forest, next year (2016-2024)",stressed,calm,1
+"Random Forest, next year (2016-2024)",stressed,stressed,0
+"Random Forest, next year (2016-2024)",stressed,crisis,0
+"Random Forest, next year (2016-2024)",crisis,calm,4
+"Random Forest, next year (2016-2024)",crisis,stressed,0
+"Random Forest, next year (2016-2024)",crisis,crisis,0
+"Last year's period, next year (2016-2024)",calm,calm,4
+"Last year's period, next year (2016-2024)",calm,stressed,0
+"Last year's period, next year (2016-2024)",calm,crisis,0
+"Last year's period, next year (2016-2024)",stressed,calm,0
+"Last year's period, next year (2016-2024)",stressed,stressed,0
+"Last year's period, next year (2016-2024)",stressed,crisis,1
+"Last year's period, next year (2016-2024)",crisis,calm,1
+"Last year's period, next year (2016-2024)",crisis,stressed,0
+"Last year's period, next year (2016-2024)",crisis,crisis,3

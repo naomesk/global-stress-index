@@ -90,8 +90,8 @@ def build(docx: Path):
             cls = kind.lower()
             return (f'<figure class="{cls}" id="{cls}-{num}"><figcaption><b>{kind} {num}</b>'
                     f'<span>{cap}</span></figcaption>{body}</figure>')
-        h = re.sub(r"<p><strong>(Table|Figure) (\d+)</strong></p>\s*<p><em>(.*?)</em></p>\s*"
-                   r"(<table>.*?</table>|<p><img[^>]*></p>)", fig, h, flags=re.S)
+        h = re.sub(r"<p><strong>(Table|Figure) (\d+)</strong></p>\s*<p><em>([^<]*?)</em></p>\s*"
+                   r"(<table[^>]*>.*?</table>|<p><img[^>]*></p>)", fig, h, flags=re.S)
         # appendix tables (Table A1) get the same treatment
         h = re.sub(r"<p><strong>(Table) (A\d+)</strong></p>\s*<p><em>(.*?)</em></p>\s*(<table>.*?</table>)",
                    fig, h, flags=re.S)
