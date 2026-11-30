@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Global Stress Index</title>
-<meta name="description" content="Team project site: report and guide for the Global Stress Index, 1959-2024.">
+<meta name="description" content="Report and reproduction guide for the Global Stress Index, 1959-2024.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
   <a class="brand" href="index.html">Global Stress Index</a>
   <nav aria-label="Site">
     <a href="report.html">Report</a>
-    <a href="guide.html">Team guide</a>
+    <a href="guide.html">Reproduce</a>
     <a href="downloads/End_of_the_World_Report.docx">Word file</a>
     <a class="repo" href="#" data-repo>Code</a>
   </nav>
@@ -25,7 +25,7 @@
 <section class="hero">
 <h1>When does global stress peak?</h1>
 <p class="lede">One yearly index for 1959&ndash;2024 built from climate, mortality, disaster and pandemic data, then projected to 2100 under three climate scenarios. Three students, three modules, one report.</p>
-<p class="actions"><a class="btn primary" href="report.html">Read the report</a><a class="btn" href="guide.html">Team guide</a><a class="btn" href="downloads/End_of_the_World_Report.docx">Word file</a><a class="btn" href="#" data-repo>Code on GitHub</a></p>
+<p class="actions"><a class="btn primary" href="report.html">Read the report</a><a class="btn" href="guide.html">Reproduce the results</a><a class="btn" href="downloads/End_of_the_World_Report.docx">Word file</a><a class="btn" href="#" data-repo>Code on GitHub</a></p>
 <figure class="recorder"><img src="figures/fig1.png" alt="Line chart of the Global Stress Index from 1959 to 2024, high in 1959-1961 and 2020-2023, peaking at 100 in 2021" width="1080" height="540">
 <figcaption>Figure 1 from the report: the Global Stress Index on a 0&ndash;100 scale. It peaks in 2021, the COVID-19 pandemic, and is also high in 1959&ndash;1961.</figcaption></figure>
 </section>
@@ -47,7 +47,7 @@
 <div class="two">
 <div><h3>Four domains, one score each</h3><p>Climate (five indicators compressed by PCA), mortality, disasters and pandemic. Each is standardized so higher always means more stress, then averaged with equal weight.</p></div>
 <div><h3>One shared hand-off format</h3><p>Every module writes the same two files, so the three members work in parallel and the integrator combines them with one command.</p></div>
-<div><h3>Reproducible</h3><p>Settings live in one config file, the seed is fixed, and a test suite checks the pipeline. The <a href="guide.html">team guide</a> shows how to run it and how to bring in a module that does not follow the format.</p></div>
+<div><h3>Reproducible</h3><p>Settings live in one config file and the seed is fixed. One Colab notebook re-runs the whole analysis from public data; the <a href="guide.html">reproduction guide</a> also shows how to run the full code base.</p></div>
 </div>
 </section>
 </main>

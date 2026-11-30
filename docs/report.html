@@ -16,7 +16,7 @@
   <a class="brand" href="index.html">Global Stress Index</a>
   <nav aria-label="Site">
     <a href="report.html" aria-current="page">Report</a>
-    <a href="guide.html">Team guide</a>
+    <a href="guide.html">Reproduce</a>
     <a href="downloads/End_of_the_World_Report.docx">Word file</a>
     <a class="repo" href="#" data-repo>Code</a>
   </nav>
@@ -446,7 +446,10 @@ main properties of the output, such as the 0–100 scale of the index and
 the order of the three scenarios. A download script fetches the public
 files that can be downloaded automatically, and a conversion tool turned
 each member’s cleaned table into the shared format and recorded every
-choice it made (which rows, columns and weights were used).</p>
+choice it made (which rows, columns and weights were used). A single
+notebook (notebooks/Global_Stress_Index_Colab.ipynb in the repository)
+reproduces every result in this paper in Google Colab, downloading the
+data itself.</p>
 <h1 class="sec" id="experiments-and-result-analysis">Experiments and Result
 Analysis</h1>
 <p>The index peaked in 2021, the scenarios keep rising to 2100, and the
@@ -724,24 +727,55 @@ best). This ranking should be read with care: the index is built from
 the same indicators, so the ranking is partly circular, and with 66 rows
 the importances are not stable.</p>
 <h2 id="climate-module">Climate Module</h2>
-<p><mark>[Climate member: summarize your module here in one or two
-paragraphs: the cleaning steps (GISTEMP, Mauna Loa CO₂ and OWID gases
-merged into one table), the redundancy check, the PCA result (stated in
-the Methodology: 92.9% of the variance, loadings 0.42–0.46) and your own
-model results (outputs/model_comparison.csv and outputs/trend_errors.csv
-on the nur-climate branch, or outputs/adopted/climate/ in the final
-repository). Add a table or figure only if it shows something new, and
-renumber the tables and figures that follow.]</mark></p>
+<p>The climate data were cleaned from three sources into one yearly
+table: the NASA GISTEMP annual temperature anomaly (January–December
+mean), the NOAA Mauna Loa annual CO₂ mean, and the Our World in Data CO₂
+dataset (World rows: CO₂, CO₂ per capita, methane, nitrous oxide, total
+greenhouse gases and population). Columns with more than 20% missing
+values after 1959 were dropped, gaps of up to three years were
+interpolated linearly, and outliers were checked with the
+interquartile-range rule; none were removed. Total CO₂ and total
+greenhouse gases correlated at about 1.00 with the other columns, so
+five indicators remained. Over 1959–2024 the temperature anomaly rose
+from 0.03 °C to 1.28 °C, the CO₂ concentration from 316 to 425 ppm, and
+methane and nitrous oxide emissions roughly doubled.</p>
+<p>PCA on the five standardized indicators kept 92.9% of the variance in
+the first component, with almost equal loadings (temperature 0.44, Mauna
+Loa CO₂ 0.45, CO₂ per capita 0.42, methane 0.46 and nitrous oxide 0.46),
+so the climate score is close to a simple average of the five. Because
+the score is a smooth trend, a linear trend forecast it best on the
+2016–2024 test years (MAE 0.10 standard deviations), ahead of repeating
+the last value (0.24), the quadratic trend (0.25) and the Random Forest
+on the indicators of the previous two years (0.33); the cubic trend
+overshot (0.45). The Random Forest relied mostly on last year’s methane
+(importance 0.25) and CO₂ concentration (0.16). K-means on the climate
+score scored best with <em>k</em> = 3 (silhouette 0.619), and no year
+had a climate score beyond ±2. The climate data were also used in a
+first end-to-end version of the whole pipeline, whose index forecasts
+(quadratic trend, MAE 37.1) are close to the final ones in <a href="#table-5">Table 5</a>.</p>
 <h2 id="mortality-module">Mortality Module</h2>
-<p><mark>[Birth and death rate member: summarize your module here in one
-or two paragraphs: the data (UN World Population Prospects via Our World
-in Data, 253 countries and regions, 1950–2023), your cleaning checks (no
-missing values or duplicates; the highest death rates, such as Rwanda in
-1994 and Cambodia in 1975–1978, are real events, not errors), why birth
-rate stays out of the score, and the model results for the death rate in
-outputs/adopted/mortality/ (test errors, K-means selection). Add a table
-or figure only if it shows something new, and renumber the tables and
-figures that follow.]</mark></p>
+<p>The mortality data are the UN World Population Prospects estimates of
+the crude death rate and the crude birth rate for 253 countries and
+regions, 1950–2023, as published by Our World in Data. The cleaning
+checks found no missing values, no duplicated rows and no duplicated
+country–year pairs; the 370 rows without a country code are regional
+groups such as “Less developed regions”. Boxplots and a list of the
+highest values showed that the most extreme death rates, Rwanda in 1994
+(154 per 1,000) and Cambodia in 1975–1978 (87 to 94 per 1,000), are real
+events and not errors, so they were kept. The index uses the World
+series: the crude death rate fell from 17.1 per 1,000 in 1959 and 18.1
+in 1960 to 7.5 in 2019, then rose to 8.8 in 2021 during the pandemic.
+The birth rate fell from 34.4 to 16.3 per 1,000 and correlated at 0.92
+with the death rate, but it stays out of the score because a falling
+birth rate has no clear stress direction.</p>
+<p>On the test years, repeating the last value (MAE 0.10) and the Random
+Forest on the previous two years (0.11) forecast the mortality score
+best; the quadratic trend reached 0.20 and the linear trend 0.85,
+because the death rate stopped falling around 2010. K-means on the
+mortality score scored best with <em>k</em> = 2 (silhouette 0.683),
+separating 1959–1976 from the later years, and the years with a score
+above 2 were 1959–1961, which is why mortality contributes so much to
+the early-1960s high of the index.</p>
 <h2 id="disasters-and-pandemic-module-1">Disasters and Pandemic
 Module</h2>
 <p>Recorded disaster deaths are dominated by two long events: the floods

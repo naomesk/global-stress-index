@@ -34,7 +34,7 @@ SHELL = """<!doctype html>
   <a class="brand" href="index.html">Global Stress Index</a>
   <nav aria-label="Site">
     <a href="report.html"{a_report}>Report</a>
-    <a href="guide.html"{a_guide}>Team guide</a>
+    <a href="guide.html"{a_guide}>Reproduce</a>
     <a href="downloads/End_of_the_World_Report.docx">Word file</a>
     <a class="repo" href="#" data-repo>Code</a>
   </nav>
@@ -130,7 +130,9 @@ def build(docx: Path):
     page = SHELL.format(title=f"{title} | Report", desc="Final report: a yearly Global Stress Index for 1959-2024.",
                         cls="reportpage", body=body, a_report=' aria-current="page"', a_guide="")
     (DOCS / "report.html").write_text(page, encoding="utf8")
-    shutil.copy(docx, DOCS / "downloads" / "End_of_the_World_Report.docx")
+    target = DOCS / "downloads" / "End_of_the_World_Report.docx"
+    if docx.resolve() != target.resolve():
+        shutil.copy(docx, target)
     print(f"docs/report.html written: {len(toc)} headings, {n} figures, "
           f"{len(re.findall('<table', h))} tables, {len(re.findall('class=\"eq\"', h))} equations")
 

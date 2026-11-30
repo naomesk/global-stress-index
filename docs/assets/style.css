@@ -119,3 +119,4 @@ summary{cursor:pointer;font:600 1.05rem var(--head);padding:.5rem 0}
 @media print{.top,.toc,.sidenav,.foot,.skip{display:none}body{background:#fff}body::before{display:none}.paper,.guide{display:block}.article{border:0;padding:0}}
 code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}.guide main{overflow-wrap:break-word}
 mark{background:#FFF1A8;color:#17232B;padding:.05em .2em}
+.guide table{display:table}@media (max-width:640px){.guide table{display:block}}

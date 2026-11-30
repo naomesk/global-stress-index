@@ -6,7 +6,8 @@ One yearly index for 1959-2024 built from climate, mortality, disaster and pande
 into calm, stressed and crisis periods and projected to 2100 under three climate scenarios.
 **A data-driven hypothesis, not a prediction of a real "end of the world".**
 
-Report and team guide: the GitHub Pages site built from `docs/`.
+Report and reproduction guide: the GitHub Pages site built from `docs/`.
+Reproduce everything in Google Colab: [`notebooks/Global_Stress_Index_Colab.ipynb`](notebooks/Global_Stress_Index_Colab.ipynb).
 
 ## Who did what
 
@@ -43,7 +44,8 @@ tools/                 fetch_data (downloads), adopt (converts members' work), b
 data/raw/              raw downloads (only the OWID disaster file is stored)
 data/processed/        one standardized table per domain, the input of integration/
 outputs/               results of every module and of the index
-docs/                  GitHub Pages site: report and team guide
+docs/                  GitHub Pages site: report and reproduction guide
+notebooks/             one Colab notebook that reproduces every result
 tests/                 automated checks
 make_stub_data.py      synthetic data for testing without downloads
 ```
