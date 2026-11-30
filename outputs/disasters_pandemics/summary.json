@@ -1,0 +1,371 @@
+{
+  "data_is_stub": false,
+  "skewness": {
+    "disasters_skew_per_million": 3.219782552548974,
+    "disasters_skew_after_log": 0.9837997574954574
+  },
+  "largest_disaster_years": {
+    "1960": 997735,
+    "1961": 576175,
+    "1965": 564671,
+    "1966": 517018,
+    "1967": 506507
+  },
+  "covid_deaths": {
+    "2020": 1897584,
+    "2021": 3549359,
+    "2022": 1249137,
+    "2023": 322650,
+    "2024": 42258
+  },
+  "disasters": {
+    "domain": "disasters",
+    "best_model_on_test": "Random Forest (lags)",
+    "best_MAE": 0.46421308329581645,
+    "naive_last_MAE": 0.5364708243627884,
+    "best_k_by_silhouette": 2,
+    "extreme_years": [
+      1959,
+      1960,
+      1961,
+      1965,
+      1966,
+      1967
+    ]
+  },
+  "pandemic": {
+    "domain": "pandemic",
+    "best_model_on_test": "Linear trend",
+    "best_MAE": 1.976858847072005,
+    "naive_last_MAE": 1.976858847072005,
+    "best_k_by_silhouette": 2,
+    "extreme_years": [
+      2020,
+      2021,
+      2022,
+      2023
+    ]
+  },
+  "event_mix": {
+    "errors": [
+      {
+        "model": "Linear regression (event mix)",
+        "MAE": 1.2008,
+        "RMSE": 1.2565
+      },
+      {
+        "model": "Random Forest (event mix)",
+        "MAE": 0.8511,
+        "RMSE": 0.9664
+      },
+      {
+        "model": "Naive: last value",
+        "MAE": 0.7125,
+        "RMSE": 0.7903
+      },
+      {
+        "model": "Naive: training mean",
+        "MAE": 1.0794,
+        "RMSE": 1.2571
+      }
+    ],
+    "rf_importance": {
+      "storm": 0.256,
+      "extreme_temperature": 0.242,
+      "geophysical": 0.166,
+      "drought": 0.133,
+      "flood": 0.133,
+      "other": 0.071
+    },
+    "events_reported": {
+      "1960": 39,
+      "1980": 116,
+      "2000": 385,
+      "2020": 396
+    }
+  },
+  "deaths_share_by_type": {
+    "drought": 0.314,
+    "geophysical": 0.146,
+    "flood": 0.396,
+    "storm": 0.117,
+    "extreme_temperature": 0.027,
+    "other": 0.0
+  },
+  "kmeans": {
+    "selection": [
+      {
+        "k": 2,
+        "inertia": 69.4856,
+        "silhouette": 0.7248
+      },
+      {
+        "k": 3,
+        "inertia": 21.2029,
+        "silhouette": 0.6644
+      },
+      {
+        "k": 4,
+        "inertia": 12.9516,
+        "silhouette": 0.5877
+      },
+      {
+        "k": 5,
+        "inertia": 9.0777,
+        "silhouette": 0.5861
+      },
+      {
+        "k": 6,
+        "inertia": 5.78,
+        "silhouette": 0.5803
+      }
+    ],
+    "k": 3,
+    "counts": {
+      "ordinary": 46,
+      "major disaster": 16,
+      "pandemic": 4
+    },
+    "years": {
+      "major disaster": [
+        1959,
+        1960,
+        1961,
+        1965,
+        1966,
+        1967,
+        1970,
+        1974,
+        1976,
+        1983,
+        1984,
+        1985,
+        1991,
+        2004,
+        2008,
+        2010
+      ],
+      "pandemic": [
+        2020,
+        2021,
+        2022,
+        2023
+      ]
+    },
+    "centres": {
+      "ordinary": {
+        "disasters": -0.496,
+        "pandemic": -0.238
+      },
+      "major disaster": {
+        "disasters": 1.52,
+        "pandemic": -0.27
+      },
+      "pandemic": {
+        "disasters": -0.376,
+        "pandemic": 3.813
+      }
+    }
+  },
+  "anomalies": {
+    "isolation_forest": [
+      1960,
+      1961,
+      1965,
+      1970,
+      2010,
+      2022,
+      2023
+    ],
+    "z_rule": [
+      1959,
+      1960,
+      1961,
+      1965,
+      1966,
+      1967,
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "features": [
+      "disasters",
+      "pandemic",
+      "drought",
+      "geophysical",
+      "flood",
+      "storm",
+      "extreme_temperature",
+      "other"
+    ]
+  },
+  "semi_supervised": {
+    "seeds": [
+      1964,
+      1970,
+      1971,
+      1972,
+      1976,
+      1980,
+      1984,
+      1987,
+      1993,
+      1995,
+      1997,
+      2001,
+      2006,
+      2010,
+      2022
+    ],
+    "seed_counts": {
+      "ordinary": 10,
+      "major disaster": 4,
+      "pandemic": 1
+    },
+    "indicators": {
+      "features": [
+        "disaster_deaths_pm_log",
+        "covid_deaths_pm_log"
+      ],
+      "label_spreading": {
+        "agree": 44,
+        "hidden": 51,
+        "share": 0.8627450980392157,
+        "disagree_years": [
+          1959,
+          1960,
+          1961,
+          1965,
+          1966,
+          1967,
+          2003
+        ],
+        "confusion": {
+          "ordinary": {
+            "ordinary": 35,
+            "major disaster": 1,
+            "pandemic": 0
+          },
+          "major disaster": {
+            "ordinary": 6,
+            "major disaster": 6,
+            "pandemic": 0
+          },
+          "pandemic": {
+            "ordinary": 0,
+            "major disaster": 0,
+            "pandemic": 3
+          }
+        }
+      },
+      "self_training": {
+        "agree": 46,
+        "hidden": 51,
+        "share": 0.9019607843137255,
+        "disagree_years": [
+          1974,
+          1985,
+          1991,
+          2004,
+          2008
+        ],
+        "confusion": {
+          "ordinary": {
+            "ordinary": 36,
+            "major disaster": 0,
+            "pandemic": 0
+          },
+          "major disaster": {
+            "ordinary": 5,
+            "major disaster": 7,
+            "pandemic": 0
+          },
+          "pandemic": {
+            "ordinary": 0,
+            "major disaster": 0,
+            "pandemic": 3
+          }
+        }
+      }
+    },
+    "type_profile": {
+      "features": [
+        "drought",
+        "geophysical",
+        "flood",
+        "storm",
+        "extreme_temperature",
+        "other",
+        "covid_deaths_pm_log"
+      ],
+      "label_spreading": {
+        "agree": 42,
+        "hidden": 51,
+        "share": 0.8235294117647058,
+        "disagree_years": [
+          1959,
+          1960,
+          1961,
+          1974,
+          1985,
+          1991,
+          2003,
+          2023,
+          2024
+        ],
+        "confusion": {
+          "ordinary": {
+            "ordinary": 34,
+            "major disaster": 1,
+            "pandemic": 1
+          },
+          "major disaster": {
+            "ordinary": 6,
+            "major disaster": 6,
+            "pandemic": 0
+          },
+          "pandemic": {
+            "ordinary": 0,
+            "major disaster": 1,
+            "pandemic": 2
+          }
+        }
+      },
+      "self_training": {
+        "agree": 41,
+        "hidden": 51,
+        "share": 0.803921568627451,
+        "disagree_years": [
+          1959,
+          1960,
+          1961,
+          1974,
+          1991,
+          2004,
+          2008,
+          2020,
+          2021,
+          2023
+        ],
+        "confusion": {
+          "ordinary": {
+            "ordinary": 36,
+            "major disaster": 0,
+            "pandemic": 0
+          },
+          "major disaster": {
+            "ordinary": 7,
+            "major disaster": 5,
+            "pandemic": 0
+          },
+          "pandemic": {
+            "ordinary": 2,
+            "major disaster": 1,
+            "pandemic": 0
+          }
+        }
+      }
+    }
+  }
+}

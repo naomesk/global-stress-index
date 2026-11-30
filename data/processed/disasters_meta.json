@@ -1,0 +1,19 @@
+{
+  "domain": "disasters",
+  "year_start": 1959,
+  "year_end": 2024,
+  "indicators": [
+    {
+      "name": "disaster_deaths_pm_log",
+      "orientation": 1,
+      "weight": 1.0,
+      "projection": "trend",
+      "aux": false,
+      "mean": 2.2908011198246423,
+      "std": 1.3280425310561135
+    }
+  ],
+  "score_mean": -4.329449257013631e-16,
+  "score_std": 1.0,
+  "data_is_stub": false
+}

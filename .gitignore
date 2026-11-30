@@ -1,0 +1,10 @@
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/disasters/
+data/raw/disasters/*
+!data/raw/disasters/annual-deaths-from-all-natural-disasters.csv
+data/submissions/
+.venv/
+__pycache__/
+.pytest_cache/
+*.zip

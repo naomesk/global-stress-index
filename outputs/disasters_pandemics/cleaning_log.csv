@@ -1,0 +1,4 @@
+series,observed,interpolated,edge_filled,zero_filled
+population,66,0.0,0.0,0.0
+disaster_deaths,66,0.0,0.0,0.0
+covid_deaths,5,0.0,0.0,61.0
