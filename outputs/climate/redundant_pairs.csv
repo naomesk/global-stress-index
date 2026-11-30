@@ -1,0 +1,7 @@
+a,b,pearson_r
+co2_ppm,co2,0.987823419066361
+co2_ppm,total_ghg,0.9833855890542094
+methane,nitrous_oxide,0.9918293756825599
+methane,co2,0.9887585360713268
+methane,total_ghg,0.9881359511961977
+co2,total_ghg,0.998143245607007

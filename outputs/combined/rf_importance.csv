@@ -1,0 +1,11 @@
+feature,importance
+temp_anomaly_lag1,0.18656929860611293
+disaster_deaths_pm_log_lag1,0.16335965211996473
+temp_anomaly_lag2,0.11967226224569173
+owid_co2_per_capita_lag1,0.11600493965110006
+owid_methane_lag2,0.07478786903095494
+owid_co2_per_capita_lag2,0.053490793218405386
+disaster_deaths_pm_log_lag2,0.05312381220383913
+owid_methane_lag1,0.048452331010235515
+annual_crude_death_rate_lag2,0.04358464721179915
+annual_crude_death_rate_lag1,0.04132329490830698

@@ -1,0 +1,60 @@
+{
+  "domain": "climate",
+  "year_start": 1959,
+  "year_end": 2024,
+  "indicators": [
+    {
+      "name": "temp_anomaly",
+      "orientation": 1,
+      "weight": 0.43854457568327765,
+      "projection": "trend_scaled",
+      "aux": false,
+      "mean": 0.38621212121212123,
+      "std": 0.35540316480026724
+    },
+    {
+      "name": "co2_ppm",
+      "orientation": 1,
+      "weight": 0.4537214625864399,
+      "projection": "trend_scaled",
+      "aux": false,
+      "mean": 360.24954545454545,
+      "std": 31.86208164516382
+    },
+    {
+      "name": "owid_co2_per_capita",
+      "orientation": 1,
+      "weight": 0.4217385279738328,
+      "projection": "trend_scaled",
+      "aux": false,
+      "mean": 4.1937575757575765,
+      "std": 0.46832179627564885
+    },
+    {
+      "name": "owid_methane",
+      "orientation": 1,
+      "weight": 0.46240479057200673,
+      "projection": "trend_scaled",
+      "aux": false,
+      "mean": 7204.314136363636,
+      "std": 1222.824200452638
+    },
+    {
+      "name": "owid_nitrous_oxide",
+      "orientation": 1,
+      "weight": 0.4584036574960098,
+      "projection": "trend_scaled",
+      "aux": false,
+      "mean": 2220.720106060606,
+      "std": 462.6044059745154
+    }
+  ],
+  "score_mean": -5.921189464667501e-16,
+  "score_std": 2.155113385846477,
+  "data_is_stub": false,
+  "source": {
+    "file": "climate_full_cleaned.csv",
+    "adopted_with": "convert --domain climate --file climate/data/clean/climate_full_cleaned.csv --indicators temp_anomaly,co2_ppm,owid_co2_per_capita,owid_methane,owid_nitrous_oxide --pca",
+    "year_column": "year"
+  }
+}

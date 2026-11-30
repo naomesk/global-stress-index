@@ -1,0 +1,87 @@
+{
+  "data_is_stub": false,
+  "years": [
+    1959,
+    2024
+  ],
+  "index_peak_year": 2021,
+  "period_counts": {
+    "calm": 45,
+    "stressed": 14,
+    "crisis": 7
+  },
+  "crisis_years": [
+    1959,
+    1960,
+    1961,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "label_spreading": {
+    "known_years": 14,
+    "hidden_years": 52,
+    "agreement_with_kmeans": 0.8653846153846154
+  },
+  "scenarios": [
+    {
+      "scenario": "optimistic",
+      "climate_multiplier": 0.5,
+      "index_2100": 51.31790902140794,
+      "first_crisis_year": NaN,
+      "projected_peak_year": 2100,
+      "no_peak_before_horizon": true,
+      "exceeds_historical_max": false
+    },
+    {
+      "scenario": "baseline",
+      "climate_multiplier": 1.0,
+      "index_2100": 85.85679726005259,
+      "first_crisis_year": 2085.0,
+      "projected_peak_year": 2100,
+      "no_peak_before_horizon": true,
+      "exceeds_historical_max": false
+    },
+    {
+      "scenario": "pessimistic",
+      "climate_multiplier": 1.5,
+      "index_2100": 120.39568549869719,
+      "first_crisis_year": 2065.0,
+      "projected_peak_year": 2100,
+      "no_peak_before_horizon": true,
+      "exceeds_historical_max": true
+    }
+  ],
+  "best_full_index_model": {
+    "target": "Full index",
+    "model": "Quadratic trend",
+    "MAE": 36.82600763721301,
+    "RMSE": 43.52939708076826
+  },
+  "top_rf_features": {
+    "temp_anomaly_lag1": 0.187,
+    "disaster_deaths_pm_log_lag1": 0.163,
+    "temp_anomaly_lag2": 0.12,
+    "owid_co2_per_capita_lag1": 0.116
+  },
+  "domain_sources": {
+    "climate": {
+      "source": "teammate submission, converted from climate_full_cleaned.csv",
+      "final": true
+    },
+    "mortality": {
+      "source": "teammate submission, converted from crude-death-rate.csv",
+      "final": true
+    },
+    "disasters": {
+      "source": "integrator's module",
+      "final": true
+    },
+    "pandemic": {
+      "source": "integrator's module",
+      "final": true
+    }
+  },
+  "all_domains_final": true
+}

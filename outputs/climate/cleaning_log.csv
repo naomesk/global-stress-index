@@ -1,0 +1,8 @@
+series,observed,interpolated,edge_filled
+temp_anomaly,66,0,0
+co2_ppm,66,0,0
+co2_per_capita,66,0,0
+methane,66,0,0
+nitrous_oxide,66,0,0
+co2,66,0,0
+total_ghg,66,0,0

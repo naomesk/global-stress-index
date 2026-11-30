@@ -1,0 +1,50 @@
+{
+  "pca_first_component_variance": 0.9289042311735378,
+  "pc1_loadings": {
+    "temp_anomaly": 0.43854644629121686,
+    "co2_ppm": 0.453731262694805,
+    "co2_per_capita": 0.4217068843003604,
+    "methane": 0.4624089966546465,
+    "nitrous_oxide": 0.45841703638199194
+  },
+  "redundant_pairs": [
+    [
+      "co2_ppm",
+      "co2",
+      0.987823419066361
+    ],
+    [
+      "co2_ppm",
+      "total_ghg",
+      0.9833855890542094
+    ],
+    [
+      "methane",
+      "nitrous_oxide",
+      0.9918293756825599
+    ],
+    [
+      "methane",
+      "co2",
+      0.9887585360713268
+    ],
+    [
+      "methane",
+      "total_ghg",
+      0.9881359511961977
+    ],
+    [
+      "co2",
+      "total_ghg",
+      0.998143245607007
+    ]
+  ],
+  "climate": {
+    "domain": "climate",
+    "best_model_on_test": "Linear trend",
+    "best_MAE": 0.0982156519836977,
+    "naive_last_MAE": 0.24411512770547214,
+    "best_k_by_silhouette": 3,
+    "extreme_years": []
+  }
+}

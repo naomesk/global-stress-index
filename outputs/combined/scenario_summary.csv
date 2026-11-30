@@ -1,0 +1,4 @@
+scenario,climate_multiplier,index_2100,first_crisis_year,projected_peak_year,no_peak_before_horizon,exceeds_historical_max
+optimistic,0.5,51.31790902140794,,2100,True,False
+baseline,1.0,85.85679726005259,2085.0,2100,True,False
+pessimistic,1.5,120.39568549869719,2065.0,2100,True,True

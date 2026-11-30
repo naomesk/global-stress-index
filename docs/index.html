@@ -26,17 +26,18 @@
 <h1>When does global stress peak?</h1>
 <p class="lede">One yearly index for 1959&ndash;2024 built from climate, mortality, disaster and pandemic data, then projected to 2100 under three climate scenarios. Three students, three modules, one report.</p>
 <p class="actions"><a class="btn primary" href="report.html">Read the report</a><a class="btn" href="guide.html">Team guide</a><a class="btn" href="downloads/End_of_the_World_Report.docx">Word file</a><a class="btn" href="#" data-repo>Code on GitHub</a></p>
-<figure class="recorder"><img src="figures/fig1.png" alt="Line chart of the Global Stress Index from 1959 to 2024, high in 1959-1960 and 2020-2023, peaking at 100 in 2021" width="1200" height="608">
-<figcaption>Figure 1 from the report: the Global Stress Index on a 0&ndash;100 scale. It peaks in 2021, the COVID-19 pandemic.</figcaption></figure>
+<figure class="recorder"><img src="figures/fig1.png" alt="Line chart of the Global Stress Index from 1959 to 2024, high in 1959-1961 and 2020-2023, peaking at 100 in 2021" width="1080" height="540">
+<figcaption>Figure 1 from the report: the Global Stress Index on a 0&ndash;100 scale. It peaks in 2021, the COVID-19 pandemic, and is also high in 1959&ndash;1961.</figcaption></figure>
 </section>
 <section class="band">
 <h2>What we found</h2>
 <table class="findings"><tbody>
-<tr><th>Periods (K-means, 3 groups)</th><td>45 calm years, 15 stressed years, 6 crisis years.</td></tr>
-<tr><th>Label spreading</th><td>Started from 14 known years and recovered 88% of the labels of the other 52 years.</td></tr>
-<tr><th>Peak so far</th><td>2021, driven by the pandemic score. The early-1960s high comes from mortality and disasters; the long rise in climate stress is steady.</td></tr>
-<tr><th>Scenarios to 2100</th><td>Optimistic, baseline and pessimistic reach about 52, 87 and 122 points on the historical 0&ndash;100 scale. No scenario peaks before 2100.</td></tr>
-<tr><th>First crisis-level year</th><td>About 2083 (baseline) and 2058 (pessimistic); not before 2100 in the optimistic scenario.</td></tr>
+<tr><th>Periods (K-means, 3 groups)</th><td>45 calm years, 14 stressed years, 7 crisis years (1959&ndash;1961 and 2020&ndash;2023).</td></tr>
+<tr><th>Label spreading</th><td>Started from 14 known years and recovered 87% of the labels of the other 52 years.</td></tr>
+<tr><th>Peak so far</th><td>2021, driven by the pandemic. The early-1960s high comes from mortality and disasters; climate stress rises steadily underneath.</td></tr>
+<tr><th>Scenarios to 2100</th><td>Optimistic, baseline and pessimistic reach about 51, 86 and 120 points on the historical 0&ndash;100 scale. No scenario peaks before 2100.</td></tr>
+<tr><th>First crisis-level year</th><td>About 2085 (baseline) and 2065 (pessimistic); not before 2100 in the optimistic scenario.</td></tr>
+<tr><th>Disasters and pandemic</th><td>K-means separated ordinary, major-disaster and pandemic years, and an Isolation Forest flagged the same extremes. The number of reported disasters did not predict their death toll.</td></tr>
 <tr><th>Forecast accuracy</th><td>On the 2016&ndash;2024 test years the trend and Random Forest models did not clearly beat naive guesses, because the test window holds the only pandemic.</td></tr>
 </tbody></table>
 <p class="caveat">This is a data-driven hypothesis, not a prediction of a real &ldquo;end of the world.&rdquo; The report lists its limits in the Discussion.</p>

@@ -1,0 +1,24 @@
+{
+  "domain": "mortality",
+  "year_start": 1959,
+  "year_end": 2024,
+  "indicators": [
+    {
+      "name": "annual_crude_death_rate",
+      "orientation": 1,
+      "weight": 1.0,
+      "projection": "trend",
+      "aux": false,
+      "mean": 10.143530303030303,
+      "std": 2.641554737441552
+    }
+  ],
+  "score_mean": -7.065055611250996e-17,
+  "score_std": 1.0,
+  "data_is_stub": false,
+  "source": {
+    "file": "crude-death-rate.csv",
+    "adopted_with": "convert --domain mortality --file mortality/crude-death-rate.csv --filter Entity=World --indicators Annual crude death rate",
+    "year_column": "Year"
+  }
+}

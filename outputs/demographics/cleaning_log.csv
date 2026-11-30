@@ -1,0 +1,4 @@
+series,observed,interpolated,edge_filled
+death_rate,65,0,1
+birth_rate,65,0,1
+life_expectancy,65,0,1

@@ -1,6 +1,6 @@
 # Disasters and pandemic module
 
-**Member:** Naomi Eskinder Woudneh · **Branch:** [`naomi-disasters-pandemics`](https://github.com/naomesk/global-stress-index/tree/naomi-disasters-pandemics) · merged into `main`
+**Member:** Naomi Eskinder Woudneh · **Branch:** [`naomi-disasters-pandemics`](https://github.com/naomesk/global-stress-index/tree/naomi-disasters-pandemics)
 
 Builds the disasters and pandemic domains of the Global Stress Index and analyses them with
 supervised, unsupervised and semi-supervised methods.

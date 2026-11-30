@@ -1,0 +1,31 @@
+{
+  "correlations": {
+    "death_rate": {
+      "death_rate": 1.0,
+      "birth_rate": 0.886,
+      "life_expectancy": -0.969
+    },
+    "birth_rate": {
+      "death_rate": 0.886,
+      "birth_rate": 1.0,
+      "life_expectancy": -0.96
+    },
+    "life_expectancy": {
+      "death_rate": -0.969,
+      "birth_rate": -0.96,
+      "life_expectancy": 1.0
+    }
+  },
+  "mortality": {
+    "domain": "mortality",
+    "best_model_on_test": "Naive: last value",
+    "best_MAE": 0.09881807394795468,
+    "naive_last_MAE": 0.09881807394795468,
+    "best_k_by_silhouette": 2,
+    "extreme_years": [
+      1959,
+      1960,
+      1961
+    ]
+  }
+}

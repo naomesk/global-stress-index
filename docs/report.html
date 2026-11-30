@@ -22,7 +22,7 @@
   </nav>
 </header>
 <div class="paper">
-<aside class="toc" aria-label="Contents"><p>Contents</p><ol><li class="l1"><a href="#abstract">Abstract</a></li><li class="l1"><a href="#introduction">Introduction</a></li><li class="l2"><a href="#background">Background</a></li><li class="l2"><a href="#problem-statement-and-challenges">Problem Statement and Challenges</a></li><li class="l2"><a href="#existing-solutions-and-limitations">Existing Solutions and Limitations</a></li><li class="l2"><a href="#our-contributions">Our Contributions</a></li><li class="l1"><a href="#related-works">Related Works</a></li><li class="l1"><a href="#proposed-methodology">Proposed Methodology</a></li><li class="l2"><a href="#data">Data</a></li><li class="l2"><a href="#preprocessing">Preprocessing</a></li><li class="l2"><a href="#building-the-global-stress-index">Building the Global Stress Index</a></li><li class="l2"><a href="#periods-and-label-spreading">Periods and Label Spreading</a></li><li class="l2"><a href="#trend-fits-and-scenarios">Trend Fits and Scenarios</a></li><li class="l2"><a href="#evaluation">Evaluation</a></li><li class="l2"><a href="#software-and-reproducibility">Software and Reproducibility</a></li><li class="l1"><a href="#experiments-and-result-analysis">Experiments and Result Analysis</a></li><li class="l2"><a href="#the-global-stress-index">The Global Stress Index</a></li><li class="l2"><a href="#calm-stressed-and-crisis-periods">Calm, Stressed, and Crisis Periods</a></li><li class="l2"><a href="#forecast-scenarios-to-2100">Forecast Scenarios to 2100</a></li><li class="l2"><a href="#model-evaluation">Model Evaluation</a></li><li class="l2"><a href="#which-indicators-matter">Which Indicators Matter</a></li><li class="l1"><a href="#discussion">Discussion</a></li><li class="l2"><a href="#interpretation-of-the-index">Interpretation of the Index</a></li><li class="l2"><a href="#comparison-with-earlier-work">Comparison With Earlier Work</a></li><li class="l2"><a href="#limitations">Limitations</a></li><li class="l1"><a href="#conclusion">Conclusion</a></li><li class="l2"><a href="#future-work">Future Work</a></li><li class="l1"><a href="#references">References</a></li><li class="l1"><a href="#appendix-a">Appendix A</a></li></ol></aside>
+<aside class="toc" aria-label="Contents"><p>Contents</p><ol><li class="l1"><a href="#abstract">Abstract</a></li><li class="l1"><a href="#introduction">Introduction</a></li><li class="l2"><a href="#background">Background</a></li><li class="l2"><a href="#problem-statement-and-challenges">Problem Statement and Challenges</a></li><li class="l2"><a href="#existing-solutions-and-limitations">Existing Solutions and Limitations</a></li><li class="l2"><a href="#our-contributions">Our Contributions</a></li><li class="l1"><a href="#related-works">Related Works</a></li><li class="l1"><a href="#proposed-methodology">Proposed Methodology</a></li><li class="l2"><a href="#data">Data</a></li><li class="l2"><a href="#preprocessing">Preprocessing</a></li><li class="l2"><a href="#building-the-global-stress-index">Building the Global Stress Index</a></li><li class="l2"><a href="#periods-and-label-spreading">Periods and Label Spreading</a></li><li class="l2"><a href="#trend-fits-and-scenarios">Trend Fits and Scenarios</a></li><li class="l2"><a href="#evaluation">Evaluation</a></li><li class="l2"><a href="#disasters-and-pandemic-module">Disasters and Pandemic Module</a></li><li class="l2"><a href="#software-and-reproducibility">Software and Reproducibility</a></li><li class="l1"><a href="#experiments-and-result-analysis">Experiments and Result Analysis</a></li><li class="l2"><a href="#the-global-stress-index">The Global Stress Index</a></li><li class="l2"><a href="#calm-stressed-and-crisis-periods">Calm, Stressed, and Crisis Periods</a></li><li class="l2"><a href="#forecast-scenarios-to-2100">Forecast Scenarios to 2100</a></li><li class="l2"><a href="#model-evaluation">Model Evaluation</a></li><li class="l2"><a href="#which-indicators-matter">Which Indicators Matter</a></li><li class="l2"><a href="#climate-module">Climate Module</a></li><li class="l2"><a href="#mortality-module">Mortality Module</a></li><li class="l2"><a href="#disasters-and-pandemic-module-1">Disasters and Pandemic Module</a></li><li class="l1"><a href="#discussion">Discussion</a></li><li class="l2"><a href="#interpretation-of-the-index">Interpretation of the Index</a></li><li class="l2"><a href="#comparison-with-earlier-work">Comparison With Earlier Work</a></li><li class="l2"><a href="#limitations">Limitations</a></li><li class="l1"><a href="#conclusion">Conclusion</a></li><li class="l2"><a href="#future-work">Future Work</a></li><li class="l1"><a href="#references">References</a></li><li class="l1"><a href="#appendix-a">Appendix A</a></li></ol></aside>
 <main id="main" class="article">
 <div class="titleblock">
 <h1 class="title">End of the World: A Global Stress Index and Peak Forecasting</h1>
@@ -36,20 +36,25 @@ climate, mortality, disaster and pandemic data, and used it to ask when
 global stress might peak. Principal component analysis (PCA) compressed
 five redundant climate indicators into one score, which we averaged with
 mortality, disaster and pandemic scores so that each domain counted
-equally. K-means clustering grouped the 66 years into 45 calm, 15
-stressed and 6 crisis years, and semi-supervised label spreading,
-started from only 14 known years, recovered 88% of the labels of the
-remaining 52 years. The index peaked in 2021, the COVID-19 pandemic.
-Projected to 2100 under optimistic, baseline and pessimistic climate
-scenarios, the index did not peak: it reached about 52, 87 and 122
-points on a 0–100 historical scale, and first reached crisis level in
-about 2083 (baseline) and 2058 (pessimistic), but not before 2100
-(optimistic). On the 2016–2024 test years, our regression and Random
-Forest models did not clearly beat naive guesses, because the test
-window contains the only pandemic. The project is a data-driven
-hypothesis, not a prediction of a real “end of the world.”</p>
+equally. K-means clustering grouped the 66 years into 45 calm, 14
+stressed and 7 crisis years, and semi-supervised label spreading,
+started from only 14 known years, recovered 87% of the labels of the
+remaining 52 years. The index peaked in 2021, the COVID-19 pandemic, and
+was also high in 1959–1961, when mortality and recorded disaster deaths
+were high. A closer analysis of the disaster and pandemic data with
+supervised, unsupervised and semi-supervised methods showed that K-means
+and an Isolation Forest agree on the extreme years, and that the number
+of reported disasters does not predict their death toll. Projected to
+2100 under optimistic, baseline and pessimistic climate scenarios, the
+index did not peak: it reached about 51, 86 and 120 points on a 0–100
+historical scale, and first reached crisis level in about 2085
+(baseline) and 2065 (pessimistic), but not before 2100 (optimistic). On
+the 2016–2024 test years, our regression and Random Forest models did
+not clearly beat naive guesses, because the test window contains the
+only pandemic. The project is a data-driven hypothesis, not a prediction
+of a real “end of the world.”</p>
 <p><em>Keywords:</em> global stress index, PCA, K-means, label
-spreading, forecasting, scenarios</p>
+spreading, Isolation Forest, self-training, forecasting, scenarios</p>
 <h1 class="sec" id="introduction">Introduction</h1>
 <p>Global stress is rising on several fronts at once, yet each front is
 usually measured on its own. This project builds one yearly index from
@@ -79,7 +84,7 @@ model. This is why our approach starts with unsupervised
 learning.</p></li>
 <li><p><strong>Messy data.</strong> The datasets differ in units,
 coverage and time span: NASA’s temperature record starts in 1880, NOAA’s
-CO₂ measurements in 1958, World Bank demographic series in 1960, and the
+CO₂ measurements in 1958, the UN demographic series in 1950, and the
 COVID-19 data in 2020, so the pandemic is a single event.</p></li>
 </ol>
 <p>Our key question is: in which year does combined global stress peak,
@@ -108,6 +113,10 @@ index reaches crisis level.</p></li>
 <li><p>An honest <strong>evaluation</strong> with a time-based
 train/test split, compared with naive baselines, and a Random Forest
 ranking of which indicators matter most.</p></li>
+<li><p>A closer <strong>analysis of the disaster and pandemic
+data</strong> with supervised (Random Forest, linear regression),
+unsupervised (K-means, Isolation Forest) and semi-supervised (label
+spreading, self-training) methods.</p></li>
 </ol>
 <p>The rest of this paper is organized as follows. The Related Works
 section reviews earlier global-risk models and the machine learning
@@ -159,7 +168,11 @@ Cadima, 2016) compresses correlated indicators into a few components.
 K-means (Lloyd, 1982) groups observations without labels. Label
 spreading (Zhou et al., 2004) lets a few known labels propagate to
 similar unlabelled points. Random forests (Breiman, 2001) give accurate
-predictions and rank the importance of input variables.</p>
+predictions and rank the importance of input variables. Isolation Forest
+(Liu et al., 2008) flags unusual observations by how quickly random
+splits isolate them, without labels. Self-training (Yarowsky, 1995)
+repeatedly adds a classifier’s most confident predictions on unlabelled
+data to its training set.</p>
 <p><strong>Forecast Evaluation.</strong> Forecasting textbooks recommend
 testing a model on a later period and comparing it with simple
 benchmarks such as the mean and the last observed value (Hyndman &amp;
@@ -179,9 +192,9 @@ only. All code is in the project repository and uses Python with
 scikit-learn (Pedregosa et al., 2011).</p>
 <h2 id="data">Data</h2>
 <p><a href="#table-1">Table 1</a> lists the sources we actually used. Our proposal also named
-the USGS earthquake catalog, UN World Population Prospects, WHO and
-OpenAQ; we did not use them because the World Bank and Our World in Data
-cover the same indicators at world level.</p>
+the USGS earthquake catalog, WHO and OpenAQ; we did not use them because
+Our World in Data and the UN cover the same indicators at world
+level.</p>
 <figure class="table" id="table-1"><figcaption><b>Table 1</b><span>Data Sources Used</span></figcaption><div class="scroll"><table>
 <colgroup>
 <col style="width: 16%" />
@@ -213,9 +226,10 @@ cover the same indicators at world level.</p>
 </tr>
 <tr class="even">
 <td>Mortality</td>
-<td>Crude death rate (per 1,000 people); birth rate and life expectancy
-were also cleaned</td>
-<td>World Bank (n.d.)</td>
+<td>Crude death rate (per 1,000 people); birth rate was also
+cleaned</td>
+<td>UN World Population Prospects via Our World in Data (United Nations,
+2024)</td>
 </tr>
 <tr class="odd">
 <td>Disasters</td>
@@ -234,13 +248,16 @@ were also cleaned</td>
 <p>Every source was reduced to one row per year for 1959–2024. The range
 ends in 2024 because the OWID methane and nitrous oxide series end in
 2024 and 2025 is a partial year in EM-DAT. Missing values in smooth
-series were filled by linear interpolation. The World Bank series start
-in 1960, so 1959 repeats 1960. For disasters, a blank cell in EM-DAT
-means no recorded deaths, so we filled it with 0. Disaster and COVID-19
-deaths were divided by world population and log-transformed (log of 1
-plus the value), because a few extreme years otherwise dominate; the
-skewness of disaster deaths per million fell from 3.2 to 1.0. All
-indicators were then standardized with z-scores.</p>
+series were filled by linear interpolation. The UN death-rate series
+ends in 2023, so 2024 repeats 2023. For disasters, a blank cell in
+EM-DAT means no recorded deaths, so we filled it with 0; Our World in
+Data spreads the deaths of a disaster that lasts several years over
+those years and leaves out epidemics, which the pandemic domain covers.
+Disaster and COVID-19 deaths were divided by world population and
+log-transformed (log of 1 plus the value), because a few extreme years
+otherwise dominate; the skewness of disaster deaths per million fell
+from 3.2 to 1.0. All indicators were then standardized with
+z-scores.</p>
 <p>Formally, let
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mrow><mi>j</mi><mo>,</mo><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">x_{j,t}</annotation></semantics></math>
 be indicator
@@ -268,9 +285,10 @@ stress.</p>
 <div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mrow><mi>j</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>s</mi><mi>j</mi></msub><mspace width="0.167em"></mspace><mfrac><mrow><msub><mi>x</mi><mrow><mi>j</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>−</mo><msub><mi>μ</mi><mi>j</mi></msub></mrow><msub><mi>σ</mi><mi>j</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">z_{j,t} = s_{j}\,\frac{x_{j,t} - \mu_{j}}{\sigma_{j}}</annotation></semantics></math><span class="eqno">(2)</span></div>
 <p>We also removed redundant columns. Total CO₂ emissions and total
 greenhouse gases correlated at about 1.00 with other climate columns,
-and life expectancy correlated at about −0.97 with birth and death rates
-(Pearson <em>r</em>). Birth rate was left out of the stress index
-because a falling birth rate has no clear “stress” direction.</p>
+and in the World Bank data life expectancy correlated at about −0.97
+with birth and death rates (Pearson r), so it was not used. Birth rate
+was left out of the stress index because a falling birth rate has no
+clear “stress” direction.</p>
 <h2 id="building-the-global-stress-index">Building the Global Stress
 Index</h2>
 <p>A single PCA over all indicators produced a first component that was
@@ -375,6 +393,39 @@ the prediction for the
 test years, the two error measures are given in Equations 9 and 10.</p>
 <div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>A</mi><mi>E</mi><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><msubsup><mo>∑</mo><mi>t</mi><mrow></mrow></msubsup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>y</mi><mi>t</mi></msub><mo>−</mo><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>t</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">MAE = \frac{1}{n}\sum_{t}^{}\left| y_{t} - {\widehat{y}}_{t} \right|</annotation></semantics></math><span class="eqno">(9)</span></div>
 <div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>M</mi><mi>S</mi><mi>E</mi><mo>=</mo><msqrt><mrow><mfrac><mn>1</mn><mi>n</mi></mfrac><msubsup><mo>∑</mo><mi>t</mi><mrow></mrow></msubsup><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>y</mi><mi>t</mi></msub><mo>−</mo><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">RMSE = \sqrt{\frac{1}{n}\sum_{t}^{}\left( y_{t} - {\widehat{y}}_{t} \right)^{2}}</annotation></semantics></math><span class="eqno">(10)</span></div>
+<h2 id="disasters-and-pandemic-module">Disasters and Pandemic
+Module</h2>
+<p>The disaster and pandemic data were analysed in more depth with all
+three families of machine learning methods, using the two domain scores,
+the deaths per million of each disaster type from Our World in Data, and
+the number of reported events of each type from an EM-DAT export. Every
+model used seed 42 and the same 1959–2015 training and 2016–2024 test
+years as the rest of the project.</p>
+<p><strong>Supervised.</strong> As in every module, linear, quadratic
+and cubic trends and a Random Forest on the previous two years forecast
+each domain score and were compared with the two naive guesses. A second
+model asked whether the mix of reported events explains a year’s death
+toll: a Random Forest (300 trees) and a linear regression predicted log
+disaster deaths per million from the logarithm of the number of reported
+events of each type (drought, earthquake or volcano, flood or landslide,
+storm, extreme temperature and other).</p>
+<p><strong>Unsupervised.</strong> K-means grouped the years by their
+disaster and pandemic scores, with <em>k</em> chosen by the elbow and
+the silhouette score, and the clusters were named from their centres:
+ordinary, major disaster and pandemic. An Isolation Forest (300 trees,
+10% of years expected to be unusual) flagged unusual years from the two
+scores and the deaths per million of each disaster type, and we compared
+it with a simple rule that flags a score more than 2 standard deviations
+above or below the mean.</p>
+<p><strong>Semi-supervised.</strong> As in the combined analysis, we
+kept only the 20% most typical years of each K-means cluster as known
+labels (15 of 66 years) and hid the rest. Label spreading (same settings
+as above) and self-training with a logistic regression (adding
+predictions with a probability of at least 0.75) then labelled the
+hidden years. Both ran twice: on the two death-rate indicators, which
+checks the clusters, and on the deaths per million of each disaster
+type, which asks whether the kind of disaster alone identifies a
+major-disaster year.</p>
 <h2 id="software-and-reproducibility">Software and Reproducibility</h2>
 <p>The analysis is a modular Python pipeline (Appendix A, <a href="#table-A1">Table A1</a>).
 Each of the three team members cleaned the raw data for one part of the
@@ -392,34 +443,40 @@ test split, random seed 42, number of trees, label-spreading parameters
 and scenario multipliers) are stored in one configuration file. An
 automated test suite checks the cleaning rules, the file format and the
 main properties of the output, such as the 0–100 scale of the index and
-the order of the three scenarios.</p>
+the order of the three scenarios. A download script fetches the public
+files that can be downloaded automatically, and a conversion tool turned
+each member’s cleaned table into the shared format and recorded every
+choice it made (which rows, columns and weights were used).</p>
 <h1 class="sec" id="experiments-and-result-analysis">Experiments and Result
 Analysis</h1>
 <p>The index peaked in 2021, the scenarios keep rising to 2100, and the
 forecasting models were no better than naive guesses on the 2016–2024
-test years. This section shows each result in turn.</p>
+test years. This section shows each result in turn, first for the
+combined index and then for each module.</p>
 <h2 id="the-global-stress-index">The Global Stress Index</h2>
 <p><a href="#figure-1">Figure 1</a> shows the index on its 0–100 scale. It was highest in
-1959–1960 (79 and 88) and in 2020–2023 (about 89 to 100), with a peak of
+1959–1961 (70, 85 and 68) and in 2020–2023 (90 to 100), with a peak of
 100 in 2021. Between these periods it stayed mostly below 40, with short
-spikes in years with very high recorded disaster deaths.</p>
-<figure class="figure" id="figure-1"><figcaption><b>Figure 1</b><span>Global Stress Index, 1959–2024 (0–100 Scale)</span></figcaption><img src="figures/fig1.png" alt="Line chart of the Global Stress Index from 1959 to 2024, high in 1959-1960 and 2020-2023, peaking at 100 in 2021" loading="lazy"></figure>
+spikes in years with very high recorded disaster deaths, such as
+1965–1967 (57 to 60) and 1970 (55).</p>
+<figure class="figure" id="figure-1"><figcaption><b>Figure 1</b><span>Global Stress Index, 1959–2024 (0–100 Scale)</span></figcaption><img src="figures/fig1.png" alt="Line chart of the Global Stress Index from 1959 to 2024, high in 1959-1961 and 2020-2023, peaking at 100 in 2021" loading="lazy"></figure>
 <p><a href="#figure-2">Figure 2</a> splits the index into its four domain scores. The climate
 score rises steadily from about −1.9 in 1959 to +1.9 in 2024. The
-mortality score falls from 3.2 in 1959–1960 to about −1.0, and the
-disaster score is noisy with a slight downward drift. The pandemic score
-is flat until 2019 and reaches 4.6 in 2021. The early-1960s peak
-therefore comes from mortality and disasters, the 2021 peak from the
-pandemic, and the long rise in climate stress is hidden by falling
-mortality until the pandemic.</p>
+mortality score falls from 3.0 in 1960 to about −1.0, and the disaster
+score is noisy with a downward drift and a peak of 2.7 in 1960. The
+pandemic score is flat until 2019 and reaches 4.6 in 2021. The
+early-1960s peak therefore comes from mortality and disasters, the 2021
+peak from the pandemic, and the long rise in climate stress is hidden by
+falling mortality until the pandemic.</p>
 <figure class="figure" id="figure-2"><figcaption><b>Figure 2</b><span>Stress Score per Domain (Standardized, Higher Means More
 Stress)</span></figcaption><img src="figures/fig2.png" alt="Four lines showing the climate, mortality, disaster and pandemic stress scores from 1959 to 2024" loading="lazy"></figure>
 <h2 id="calm-stressed-and-crisis-periods">Calm, Stressed, and Crisis
 Periods</h2>
 <p>We chose <em>k</em> = 3 for interpretability (calm, stressed,
 crisis). <a href="#table-2">Table 2</a> shows that <em>k</em> = 2 has the highest silhouette
-score, but <em>k</em> = 3 is still a good separation (0.667) and the
-elbow in the inertia bends at <em>k</em> = 3.</p>
+score and that <em>k</em> = 3 and <em>k</em> = 4 are close (0.619 and
+0.628); we kept <em>k</em> = 3 because three named periods are easier to
+interpret.</p>
 <figure class="table" id="table-2"><figcaption><b>Table 2</b><span>K-Means Model Selection</span></figcaption><div class="scroll"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -436,45 +493,45 @@ elbow in the inertia bends at <em>k</em> = 3.</p>
 <tbody>
 <tr class="odd">
 <td>2</td>
-<td>10,485</td>
-<td>0.715</td>
+<td>10,060</td>
+<td>0.722</td>
 </tr>
 <tr class="even">
 <td>3</td>
-<td>4,428</td>
-<td>0.667</td>
+<td>5,305</td>
+<td>0.619</td>
 </tr>
 <tr class="odd">
 <td>4</td>
-<td>2,264</td>
-<td>0.606</td>
+<td>2,438</td>
+<td>0.628</td>
 </tr>
 <tr class="even">
 <td>5</td>
-<td>1,358</td>
-<td>0.571</td>
+<td>1,346</td>
+<td>0.582</td>
 </tr>
 <tr class="odd">
 <td>6</td>
-<td>914</td>
-<td>0.593</td>
+<td>889</td>
+<td>0.597</td>
 </tr>
 </tbody>
 </table></div></figure>
-<p>With <em>k</em> = 3, the 66 years split into 45 calm, 15 stressed and
-6 crisis years (<a href="#figure-3">Figure 3</a>). The crisis years are 1959, 1960 and
-2020–2023; 2024 is stressed.</p>
+<p>With <em>k</em> = 3, the 66 years split into 45 calm, 14 stressed and
+7 crisis years (<a href="#figure-3">Figure 3</a>). The crisis years are 1959–1961 and 2020–2023.
+The stressed years are 1965–1967, 1970, 1974, 1976, 1983–1985, 1991,
+2004, 2008, 2010 and 2024, mostly years with very high recorded disaster
+deaths.</p>
 <figure class="figure" id="figure-3"><figcaption><b>Figure 3</b><span>Calm, Stressed, and Crisis Periods From K-Means (Green = Calm,
 Orange = Stressed, Red = Crisis)</span></figcaption><img src="figures/fig3.png" alt="The stress index by year, with each year coloured green, orange or red for calm, stressed or crisis" loading="lazy"></figure>
 <p>For the semi-supervised check, only 14 years were known (9 calm, 3
 stressed and 2 crisis); the other 52 were hidden. Label spreading
-recovered 88% of the hidden labels (46 of 52). <a href="#table-3">Table 3</a> shows where the
-two methods differ: 1959, 1960, 1974, 2003, 2005 and 2024. The
-early-1960s years were labelled stressed and not crisis, because the
-known crisis years are pandemic years and these years are driven by
-mortality instead. 2024, the year after the pandemic, was labelled calm
-because its four-domain pattern resembles recent calm years even though
-its index is 62.</p>
+recovered 87% of the hidden labels (45 of 52). <a href="#table-3">Table 3</a> shows where the
+two methods differ. The stressed years 1965–1967 were labelled crisis,
+because their pattern of high mortality and high disaster deaths
+resembles 1959–1961. 1974 and 2024 were labelled calm and 2003 and 2005
+stressed: these years lie near the boundary between the two periods.</p>
 <figure class="table" id="table-3"><figcaption><b>Table 3</b><span>Label Spreading Compared With K-Means on the 52 Hidden
 Years</span></figcaption><div class="scroll"><table>
 <colgroup>
@@ -501,14 +558,14 @@ Years</span></figcaption><div class="scroll"><table>
 <tr class="even">
 <td>Stressed</td>
 <td>2</td>
-<td>10</td>
-<td>0</td>
+<td>6</td>
+<td>3</td>
 </tr>
 <tr class="odd">
 <td>Crisis</td>
 <td>0</td>
-<td>2</td>
-<td>2</td>
+<td>0</td>
+<td>5</td>
 </tr>
 </tbody>
 </table></div></figure>
@@ -518,9 +575,9 @@ Seed Years)</span></figcaption><img src="figures/fig4.png" alt="The stress index
 <p>In all three scenarios the index is still rising in 2100, so there is
 no peak before 2100 (<a href="#table-4">Table 4</a>, <a href="#figure-5">Figure 5</a>). Only the baseline and
 pessimistic scenarios reach the crisis level seen in history, in about
-2083 and 2058. The drop from 62 in 2024 to about 38 in 2025 is a
+2085 and 2065. The drop from 63 in 2024 to about 27 in 2025 is a
 modelling assumption: the projection assumes no new pandemic, so the
-pandemic score returns to zero.</p>
+pandemic score returns to its pre-2020 level.</p>
 <figure class="table" id="table-4"><figcaption><b>Table 4</b><span>Scenario Results</span></figcaption><div class="scroll"><table>
 <colgroup>
 <col style="width: 25%" />
@@ -540,37 +597,37 @@ pandemic score returns to zero.</p>
 <tr class="odd">
 <td>Optimistic</td>
 <td>0.5</td>
-<td>52.5</td>
+<td>51.3</td>
 <td>None by 2100</td>
 </tr>
 <tr class="even">
 <td>Baseline</td>
 <td>1.0</td>
-<td>87.1</td>
-<td>2083</td>
+<td>85.9</td>
+<td>2085</td>
 </tr>
 <tr class="odd">
 <td>Pessimistic</td>
 <td>1.5</td>
-<td>121.8</td>
-<td>2058</td>
+<td>120.4</td>
+<td>2065</td>
 </tr>
 </tbody>
 </table></div></figure>
 <figure class="figure" id="figure-5"><figcaption><b>Figure 5</b><span>Global Stress Index Projected to 2100 Under Three
-Scenarios</span></figcaption><img src="figures/fig5.png" alt="History in black and three projected scenario lines to 2100, all still rising, reaching about 52, 87 and 122" loading="lazy"></figure>
+Scenarios</span></figcaption><img src="figures/fig5.png" alt="History in black and three projected scenario lines to 2100, all still rising, reaching about 51, 86 and 120" loading="lazy"></figure>
 <h2 id="model-evaluation">Model Evaluation</h2>
 <p><a href="#table-5">Table 5</a> compares the models with the naive guesses on the 2016–2024
 test years. On the full index, the best model (quadratic trend, MAE
-37.1) is slightly better than the naive guesses (MAE 41.1 and 41.8), and
+36.8) is slightly better than the naive guesses (MAE 41.0 and 41.7), and
 the Random Forest (MAE 41.3) is about as good as repeating the training
-mean. The reason is in the test window: the index sits at 10–14 in
-2016–2019 and then jumps to about 90–100 in 2020–2023, a pandemic that
-no model trained on 1959–2015 could foresee. Without the pandemic
-domain, the quadratic trend (MAE 11.6) is no better than repeating the
-last value (MAE 11.3). The models therefore have no demonstrated skill
-beyond a naive guess here, and we use the scenarios as trend
-projections, not as forecasts of a single year.</p>
+mean. The reason is in the test window: the index sits at about 11–15 in
+2016–2019 and then jumps to 90–100 in 2020–2023, a pandemic that no
+model trained on 1959–2015 could foresee. Without the pandemic domain,
+the quadratic trend (MAE 11.9) is no better than repeating the last
+value (MAE 11.7). The models therefore have no demonstrated skill beyond
+a naive guess here, and we use the scenarios as trend projections, not
+as forecasts of a single year.</p>
 <figure class="table" id="table-5"><figcaption><b>Table 5</b><span>Test-Set Errors, 2016–2024</span></figcaption><div class="scroll"><table>
 <colgroup>
 <col style="width: 25%" />
@@ -590,68 +647,68 @@ projections, not as forecasts of a single year.</p>
 <tr class="odd">
 <td>Full index</td>
 <td>Linear trend</td>
-<td>49.5</td>
-<td>63.9</td>
+<td>50.7</td>
+<td>64.7</td>
 </tr>
 <tr class="even">
 <td>Full index</td>
 <td>Quadratic trend</td>
-<td>37.1</td>
-<td>43.6</td>
+<td>36.8</td>
+<td>43.5</td>
 </tr>
 <tr class="odd">
 <td>Full index</td>
 <td>Cubic trend</td>
-<td>44.5</td>
-<td>58.8</td>
+<td>42.7</td>
+<td>55.4</td>
 </tr>
 <tr class="even">
 <td>Full index</td>
 <td>Random Forest (lags)</td>
 <td>41.3</td>
-<td>53.3</td>
+<td>53.6</td>
 </tr>
 <tr class="odd">
 <td>Full index</td>
 <td>Naive: last value</td>
-<td>41.8</td>
-<td>54.3</td>
+<td>41.7</td>
+<td>54.2</td>
 </tr>
 <tr class="even">
 <td>Full index</td>
 <td>Naive: training mean</td>
-<td>41.1</td>
-<td>49.9</td>
+<td>41.0</td>
+<td>50.2</td>
 </tr>
 <tr class="odd">
 <td>Without pandemic</td>
 <td>Linear trend</td>
-<td>20.0</td>
-<td>25.0</td>
+<td>22.2</td>
+<td>27.2</td>
 </tr>
 <tr class="even">
 <td>Without pandemic</td>
 <td>Quadratic trend</td>
-<td>11.6</td>
+<td>11.9</td>
 <td>13.2</td>
 </tr>
 <tr class="odd">
 <td>Without pandemic</td>
 <td>Cubic trend</td>
-<td>14.4</td>
-<td>19.9</td>
+<td>12.8</td>
+<td>17.2</td>
 </tr>
 <tr class="even">
 <td>Without pandemic</td>
 <td>Naive: last value</td>
-<td>11.3</td>
-<td>14.9</td>
+<td>11.7</td>
+<td>15.6</td>
 </tr>
 <tr class="odd">
 <td>Without pandemic</td>
 <td>Naive: training mean</td>
-<td>12.4</td>
-<td>13.5</td>
+<td>12.7</td>
+<td>14.1</td>
 </tr>
 </tbody>
 </table></div></figure>
@@ -659,13 +716,231 @@ projections, not as forecasts of a single year.</p>
 error. Errors are in index points on a 0–100 scale.</p>
 <h2 id="which-indicators-matter">Which Indicators Matter</h2>
 <p>The Random Forest ranks last year’s temperature anomaly highest
-(importance 0.188), followed by last year’s disaster score (0.156), the
-temperature anomaly two years back (0.138) and CO₂ per capita one year
-back (0.122). Climate indicators and the disaster score together carry
-most of the importance, and the death rate adds little (0.041 at best).
-This ranking should be read with care: the index is built from the same
-indicators, so the ranking is partly circular, and with 66 rows the
-importances are not stable.</p>
+(importance 0.187), followed by last year’s disaster indicator (0.163),
+the temperature anomaly two years back (0.120) and last year’s CO₂ per
+capita (0.116). Climate indicators and the disaster indicator together
+carry most of the importance, and the death rate adds little (0.044 at
+best). This ranking should be read with care: the index is built from
+the same indicators, so the ranking is partly circular, and with 66 rows
+the importances are not stable.</p>
+<h2 id="climate-module">Climate Module</h2>
+<p><mark>[Climate member: summarize your module here in one or two
+paragraphs: the cleaning steps (GISTEMP, Mauna Loa CO₂ and OWID gases
+merged into one table), the redundancy check, the PCA result (stated in
+the Methodology: 92.9% of the variance, loadings 0.42–0.46) and your own
+model results (outputs/model_comparison.csv and outputs/trend_errors.csv
+on the nur-climate branch, or outputs/adopted/climate/ in the final
+repository). Add a table or figure only if it shows something new, and
+renumber the tables and figures that follow.]</mark></p>
+<h2 id="mortality-module">Mortality Module</h2>
+<p><mark>[Birth and death rate member: summarize your module here in one
+or two paragraphs: the data (UN World Population Prospects via Our World
+in Data, 253 countries and regions, 1950–2023), your cleaning checks (no
+missing values or duplicates; the highest death rates, such as Rwanda in
+1994 and Cambodia in 1975–1978, are real events, not errors), why birth
+rate stays out of the score, and the model results for the death rate in
+outputs/adopted/mortality/ (test errors, K-means selection). Add a table
+or figure only if it shows something new, and renumber the tables and
+figures that follow.]</mark></p>
+<h2 id="disasters-and-pandemic-module-1">Disasters and Pandemic
+Module</h2>
+<p>Recorded disaster deaths are dominated by two long events: the floods
+in China of 1959–1961 (about 2.0 million deaths, spread over 1959–1961,
+with 1.0 million in 1960) and the drought in India of 1965–1967 (about
+0.5 million deaths in each year). Over 1959–2024, floods caused 40% of
+the recorded deaths, droughts 31%, earthquakes and volcanoes 15%, storms
+12% and extreme temperatures 3%. The number of reported events rose
+tenfold, from 39 in 1960 to 385 in 2000 and 396 in 2020, while deaths
+per million fell, so reporting improved much faster than disasters
+became deadlier.</p>
+<p>The supervised results were mixed (<a href="#table-6">Table 6</a>). For the disaster score,
+the Random Forest on the previous two years was the only model that beat
+the naive guesses (MAE 0.46 against 0.54 for repeating the last value);
+every trend did worse. For the pandemic score, every model predicted no
+pandemic and had the same error (MAE 1.98). The event-mix models did
+worse than the naive guess: the Random Forest had an MAE of 0.85 and the
+linear regression 1.20, against 0.71 for repeating the last value.
+Storms (importance 0.26) and extreme temperatures (0.24) carried the
+most weight, but the number of events says little about how many people
+die, because one earthquake or drought can kill more people than
+hundreds of floods.</p>
+<figure class="table" id="table-6"><figcaption><b>Table 6</b><span>Supervised Test Errors in the Disaster and Pandemic Module,
+2016–2024</span></figcaption><div class="scroll"><table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 38%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Target</th>
+<th>Model</th>
+<th>MAE</th>
+<th>RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Disaster score</td>
+<td>Linear trend</td>
+<td>0.53</td>
+<td>0.70</td>
+</tr>
+<tr class="even">
+<td>Disaster score</td>
+<td>Quadratic trend</td>
+<td>0.67</td>
+<td>0.77</td>
+</tr>
+<tr class="odd">
+<td>Disaster score</td>
+<td>Cubic trend</td>
+<td>0.67</td>
+<td>0.96</td>
+</tr>
+<tr class="even">
+<td>Disaster score</td>
+<td>Random Forest (lags)</td>
+<td>0.46</td>
+<td>0.52</td>
+</tr>
+<tr class="odd">
+<td>Disaster score</td>
+<td>Naive: last value</td>
+<td>0.54</td>
+<td>0.60</td>
+</tr>
+<tr class="even">
+<td>Disaster score</td>
+<td>Naive: training mean</td>
+<td>0.81</td>
+<td>0.95</td>
+</tr>
+<tr class="odd">
+<td>Pandemic score</td>
+<td>Every model</td>
+<td>1.98</td>
+<td>2.80</td>
+</tr>
+<tr class="even">
+<td>Disaster deaths</td>
+<td>Random Forest (event mix)</td>
+<td>0.85</td>
+<td>0.97</td>
+</tr>
+<tr class="odd">
+<td>Disaster deaths</td>
+<td>Linear regression (event mix)</td>
+<td>1.20</td>
+<td>1.26</td>
+</tr>
+<tr class="even">
+<td>Disaster deaths</td>
+<td>Naive: last value</td>
+<td>0.71</td>
+<td>0.79</td>
+</tr>
+<tr class="odd">
+<td>Disaster deaths</td>
+<td>Naive: training mean</td>
+<td>1.08</td>
+<td>1.26</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p><em>Note.</em> Errors are in standard deviations for the two scores
+and in log(1 + deaths per million) for disaster deaths. Every pandemic
+model predicted no pandemic, because the training years contain
+none.</p>
+<p>K-means on the two scores separated three clear groups (<a href="#figure-6">Figure 6</a>): 46
+ordinary years, 16 major-disaster years and the 4 pandemic years
+2020–2023. With <em>k</em> = 2 (silhouette 0.725) K-means only split off
+the pandemic years, so we kept <em>k</em> = 3 (silhouette 0.664). The
+major-disaster years are 1959–1961, 1965–1967, 1970, 1974, 1976,
+1983–1985, 1991, 2004, 2008 and 2010, with a mean disaster score of 1.5.
+The Isolation Forest flagged seven unusual years: 1960, 1961, 1965, 1970
+and 2010, and 2022 and 2023, when high pandemic deaths coincided with
+deadly disasters (heatwaves in Europe and the Türkiye–Syria earthquake).
+The simple rule of a score beyond 2 flagged 1959–1961, 1965–1967 and all
+four pandemic years. The two methods agree on the most extreme disaster
+years; the Isolation Forest also flags 1970 and 2010, which stand out in
+the type profile (a cyclone and an earthquake) more than in the
+total.</p>
+<figure class="figure" id="figure-6"><figcaption><b>Figure 6</b><span>K-Means Clusters of the Disaster and Pandemic Scores (Left) and
+the Disaster Score by Year (Right)</span></figcaption><img src="figures/fig6.png" alt="Scatter of disaster score against pandemic score with ordinary, major-disaster and pandemic clusters, and the disaster score by year coloured by cluster" loading="lazy"></figure>
+<p>From 15 known years (10 ordinary, 4 major-disaster and 1 pandemic
+year), self-training on the two death-rate indicators recovered 46 of
+the 51 hidden labels (90%) and label spreading 44 (86%) (<a href="#table-7">Table 7</a>, Figure
+7). The two methods fail in opposite places. Label spreading labelled
+the six most extreme years, 1959–1961 and 1965–1967, as ordinary: they
+are more extreme than any known year, so in the neighbour graph no label
+reaches them. Self-training draws a straight boundary, which handles
+these extremes, but it labelled five smaller major-disaster years (1974,
+1985, 1991, 2004 and 2008) as ordinary. On the disaster-type profile
+alone, both methods recovered only about half of the hidden
+major-disaster years, because these years do not share a type: they
+include floods (1959–1961), droughts (1965–1967 and 1983–1985), cyclones
+(1970, 1991 and 2008) and earthquakes (1976, 2004 and 2010).</p>
+<figure class="table" id="table-7"><figcaption><b>Table 7</b><span>Semi-Supervised Labels Compared With K-Means on the 51 Hidden
+Years</span></figcaption><div class="scroll"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 21%" />
+<col style="width: 18%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Features</th>
+<th>Method</th>
+<th>Agreement</th>
+<th>Ordinary</th>
+<th>Major disaster</th>
+<th>Pandemic</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Death-rate indicators</td>
+<td>Label spreading</td>
+<td>44 of 51 (86%)</td>
+<td>35 of 36</td>
+<td>6 of 12</td>
+<td>3 of 3</td>
+</tr>
+<tr class="even">
+<td>Death-rate indicators</td>
+<td>Self-training</td>
+<td>46 of 51 (90%)</td>
+<td>36 of 36</td>
+<td>7 of 12</td>
+<td>3 of 3</td>
+</tr>
+<tr class="odd">
+<td>Disaster-type profile</td>
+<td>Label spreading</td>
+<td>42 of 51 (82%)</td>
+<td>34 of 36</td>
+<td>6 of 12</td>
+<td>2 of 3</td>
+</tr>
+<tr class="even">
+<td>Disaster-type profile</td>
+<td>Self-training</td>
+<td>41 of 51 (80%)</td>
+<td>36 of 36</td>
+<td>5 of 12</td>
+<td>0 of 3</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p><em>Note.</em> The last three columns count the hidden years of each
+K-means cluster that the method labelled correctly.</p>
+<figure class="figure" id="figure-7"><figcaption><b>Figure 7</b><span>Semi-Supervised Labels From the Death-Rate Indicators (Circled
+Years Are the Known Seed Years; Crosses Differ From K-Means)</span></figcaption><img src="figures/fig7.png" alt="Disaster score by year coloured by the labels from label spreading (top) and self-training (bottom), with seed years circled" loading="lazy"></figure>
 <h1 class="sec" id="discussion">Discussion</h1>
 <h2 id="interpretation-of-the-index">Interpretation of the Index</h2>
 <p>The index behaves as its construction implies. Its two highest
@@ -683,13 +958,24 @@ stress reach their historical minimum and the pandemic is held at zero,
 the climate score is the only domain that keeps rising, so the projected
 index is driven almost entirely by the climate trend and the three
 scenarios differ only in how fast that trend continues. The values in
-2100 (about 52, 87 and 122) are consequences of this assumption and not
+2100 (about 51, 86 and 120) are consequences of this assumption and not
 independent evidence about the future.</p>
-<p>Label spreading reproduced 88% of the K-means labels from only 14
+<p>Label spreading reproduced 87% of the K-means labels from only 14
 known years, so the calm, stressed and crisis periods are fairly stable.
 The disagreements in <a href="#table-3">Table 3</a> are informative: they occur in years where
 the index value and the four-domain pattern point in different
-directions, such as 1959, 1960 and 2024.</p>
+directions, such as 1965–1967, which look like the 1959–1961 crisis but
+have a lower index.</p>
+<p>The disaster and pandemic module adds three points. First, a disaster
+year is extreme because of its death toll and not because of the number
+or kind of events: event counts did not predict deaths, and the type
+profile recovered only half of the major-disaster years. Second, most of
+the growth in reported events reflects better reporting, so counts
+should not be read as a trend in hazard. Third, label spreading from the
+most typical years cannot reach years that are more extreme than every
+known year, so the known years should include some extreme ones;
+self-training does not have this problem but misses borderline
+years.</p>
 <h2 id="comparison-with-earlier-work">Comparison With Earlier Work</h2>
 <p>Unlike the Limits to Growth simulations (Meadows et al., 1972), the
 index is built from observed series and assumes no structural equations,
@@ -704,6 +990,9 @@ replacement.</p>
 <ul>
 <li><p>Disaster reporting is less complete in the early decades, and the
 1959–1961 values are very large.</p></li>
+<li><p>The number of reported disasters rose about tenfold between 1960
+and 2000, mostly because reporting improved, so event counts are not
+comparable across decades.</p></li>
 <li><p>COVID-19 is a single pandemic event, and the test years 2016–2024
 contain it, so no model trained on earlier years could have anticipated
 it.</p></li>
@@ -716,7 +1005,8 @@ rows.</p></li>
 and keep mortality and disaster stress at their historical minimum once
 they reach it. The index is scaled 0–100 over 1959–2024, so projected
 values can exceed 100.</p></li>
-<li><p>World Bank data starts in 1960, so 1959 repeats 1960.</p></li>
+<li><p>The UN death-rate series ends in 2023, so 2024 repeats
+2023.</p></li>
 <li><p>Three of the four domains are each represented by one indicator
 (death rate, disaster deaths and COVID-19 deaths), so any error or
 reporting bias in that series passes directly into the index.</p></li>
@@ -729,22 +1019,28 @@ were added.</p></li>
 <p>Combining climate, mortality, disaster and pandemic data gives one
 interpretable yearly stress index, and under our assumptions it has no
 peak before 2100.</p>
-<p>The most stressed observed year was 2021, driven by COVID-19, with a
-second high period in the early 1960s driven by mortality and disasters.
-Climate stress rises steadily across the whole record, while mortality
-and disaster stress fall. In the projections, the index is still rising
-in 2100 in all three scenarios, and it first reaches crisis level in
-about 2083 (baseline) and 2058 (pessimistic), but not before 2100 in the
-optimistic case. Label spreading from only 14 known years reproduced 88%
-of the K-means labels of the other years, so the calm, stressed and
-crisis periods are fairly stable. The forecasting models, however, did
-not clearly beat naive guesses, so we treat the scenarios as projections
-of trends and not as predictions.</p>
+<p>The most stressed observed year was 2021, driven by COVID-19,
+followed by 1959–1961, driven by high mortality and recorded disaster
+deaths. Climate stress rises steadily across the whole record, while
+mortality and disaster stress fall. In the projections, the index is
+still rising in 2100 in all three scenarios, and it first reaches crisis
+level in about 2085 (baseline) and 2065 (pessimistic), but not before
+2100 in the optimistic case. Label spreading from only 14 known years
+reproduced 87% of the K-means labels of the other years, so the calm,
+stressed and crisis periods are fairly stable. In the disaster and
+pandemic data, K-means and an Isolation Forest agreed on the most
+extreme years, and self-training recovered 90% of the clusters from 15
+known years. The forecasting models, however, did not clearly beat naive
+guesses on the index, so we treat the scenarios as projections of trends
+and not as predictions.</p>
 <h2 id="future-work">Future Work</h2>
 <p>Future work could add the USGS earthquake catalog and air-quality
 data, test other domain weights, model shocks separately from trends
 (for example with detrended indicators), and compare against dedicated
-time-series models.</p>
+time-series models. For disasters, event magnitudes (earthquake
+magnitude, storm category) would be more informative than event counts,
+and label spreading should start from known years that include the
+extremes.</p>
 <p>This project is a data-driven hypothesis, not a prediction of an
 actual “end of the world.”</p>
 <h1 class="sec" id="references">References</h1>
@@ -787,6 +1083,10 @@ Persin, A., Ruedy, R., &amp; Zyss, D. (2019). Improvements in the
 GISTEMP uncertainty model. <em>Journal of Geophysical Research:
 Atmospheres, 124</em>(12), 6307–6326.
 https://doi.org/10.1029/2018JD029522</p>
+<p>Liu, F. T., Ting, K. M., &amp; Zhou, Z.-H. (2008). Isolation forest.
+In <em>Proceedings of the 2008 Eighth IEEE International Conference on
+Data Mining</em> (pp. 413–422). IEEE.
+https://doi.org/10.1109/ICDM.2008.17</p>
 <p>Lloyd, S. P. (1982). Least squares quantization in PCM. <em>IEEE
 Transactions on Information Theory, 28</em>(2), 129–137.
 https://doi.org/10.1109/TIT.1982.1056489</p>
@@ -841,8 +1141,16 @@ https://doi.org/10.1126/science.1259855</p>
 <p>Turner, G. M. (2008). A comparison of The Limits to Growth with 30
 years of reality. <em>Global Environmental Change, 18</em>(3), 397–411.
 https://doi.org/10.1016/j.gloenvcha.2008.05.001</p>
+<p>United Nations, Department of Economic and Social Affairs, Population
+Division. (2024). <em>World population prospects 2024</em> [Data set].
+Processed by Our World in Data. https://population.un.org/wpp/</p>
 <p>World Bank. (n.d.). <em>World development indicators</em> [Data set].
 https://data.worldbank.org/</p>
+<p>Yarowsky, D. (1995). Unsupervised word sense disambiguation rivaling
+supervised methods. In <em>Proceedings of the 33rd Annual Meeting of the
+Association for Computational Linguistics</em> (pp. 189–196).
+Association for Computational Linguistics.
+https://doi.org/10.3115/981658.981684</p>
 <p>Zhou, D., Bousquet, O., Lal, T. N., Weston, J., &amp; Schölkopf, B.
 (2004). Learning with local and global consistency. In S. Thrun, L.
 Saul, &amp; B. Schölkopf (Eds.), <em>Advances in neural information
@@ -870,31 +1178,34 @@ without waiting for the others.</p>
 <tbody>
 <tr class="odd">
 <td>Disasters and pandemic</td>
-<td>python -m modules.disasters_pandemics</td>
+<td>python -m disasters_pandemics.module</td>
 <td>disasters, pandemic</td>
-<td>Log deaths per million; trend fits; naive baselines; Random Forest
-on lags; K-means model selection</td>
+<td>Log deaths per million; trend fits, naive baselines and Random
+Forest on lags; event-mix Random Forest and linear regression; K-means;
+Isolation Forest; label spreading and self-training</td>
 </tr>
 <tr class="even">
 <td>Climate</td>
-<td>python -m modules.climate</td>
+<td>Climate member’s cleaning scripts (climate/), then python -m
+tools.adopt convert --pca</td>
 <td>climate</td>
 <td>Redundancy check; PCA (five indicators to one score); same trend,
 baseline, Random Forest and K-means set</td>
 </tr>
 <tr class="odd">
 <td>Mortality</td>
-<td>python -m modules.demographics</td>
+<td>Mortality member’s notebook (mortality/), then python -m tools.adopt
+convert --filter Entity=World</td>
 <td>mortality</td>
-<td>Redundancy check of birth rate, death rate and life expectancy; same
-trend, baseline, Random Forest and K-means set</td>
+<td>Cleaning and outlier checks of birth and death rates; same trend,
+baseline, Random Forest and K-means set</td>
 </tr>
 <tr class="even">
 <td>Combining script</td>
-<td>python combine.py</td>
+<td>python -m integration.combine</td>
 <td>index, periods, scenarios, test errors, figures</td>
 <td>Index; K-means; label spreading; scenario projection; trend fits and
-Random Forest on the index</td>
+Random Forest on the index; integration status of each domain</td>
 </tr>
 </tbody>
 </table></div></figure>

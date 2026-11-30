@@ -118,3 +118,4 @@ summary{cursor:pointer;font:600 1.05rem var(--head);padding:.5rem 0}
 @media (max-width:980px){.guide{grid-template-columns:minmax(0,1fr)}.sidenav{display:none}}
 @media print{.top,.toc,.sidenav,.foot,.skip{display:none}body{background:#fff}body::before{display:none}.paper,.guide{display:block}.article{border:0;padding:0}}
 code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}.guide main{overflow-wrap:break-word}
+mark{background:#FFF1A8;color:#17232B;padding:.05em .2em}

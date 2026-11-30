@@ -1,0 +1,5 @@
+domain,owner,source,final,data_is_stub,indicators
+climate,Climate member,"teammate submission, converted from climate_full_cleaned.csv",True,False,"temp_anomaly, co2_ppm, owid_co2_per_capita, owid_methane, owid_nitrous_oxide"
+mortality,Birth and death rate member,"teammate submission, converted from crude-death-rate.csv",True,False,annual_crude_death_rate
+disasters,Integrator,integrator's module,True,False,disaster_deaths_pm_log
+pandemic,Integrator,integrator's module,True,False,covid_deaths_pm_log

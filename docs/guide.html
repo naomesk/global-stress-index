@@ -62,25 +62,23 @@ git push -u origin climate-module</code></pre>
 </section>
 
 <section id="mine"><h2>2. Work on your module: disasters and pandemic</h2>
-<h3>Download the three raw files</h3>
-<table><thead><tr><th>File</th><th>Where from</th><th>Save as</th></tr></thead><tbody>
-<tr><td>OWID CO₂ data (world population)</td><td><a href="https://raw.githubusercontent.com/owid/co2-data/master/owid-co2-data.csv">owid-co2-data.csv</a></td><td><code>data/raw/owid-co2-data.csv</code></td></tr>
-<tr><td>Natural-disaster deaths per year, world</td><td>Our World in Data chart download (<a href="https://ourworldindata.org/natural-disasters">natural disasters</a>) or an EM-DAT export (<a href="https://public.emdat.be">public.emdat.be</a>, free account)</td><td>one <code>.csv</code> or <code>.xlsx</code> in <code>data/raw/disasters/</code></td></tr>
-<tr><td>OWID COVID-19 data</td><td><a href="https://raw.githubusercontent.com/owid/covid-19-data/master/public/data/owid-covid-data.csv">owid-covid-data.csv</a></td><td><code>data/raw/covid/owid-covid-data.csv</code></td></tr>
-</tbody></table>
-<p>If a link has moved, search the site for the dataset name. If the OWID disaster file has several death columns, set <code>OWID_DISASTER_COLUMN</code> in <code>config.py</code>.</p>
+<h3>Get the raw files</h3>
+<p>One command downloads every public file the project uses (OWID CO₂ and COVID-19, GISTEMP, NOAA CO₂ and the three World Bank series) into <code>data/raw/</code>:</p>
+<pre><code>python -m tools.fetch_data</code></pre>
+<p>The disaster file (EM-DAT processed by Our World in Data, <code>annual-deaths-from-all-natural-disasters.csv</code>) is already in <code>data/raw/disasters/</code> in the repository. An EM-DAT export is optional: it adds the number of reported events per type, which the event-mix model needs. To get it, sign in at <a href="https://public.emdat.be">public.emdat.be</a>, choose <b>Natural</b> disasters, all countries, all years, and save the Excel file in the same folder.</p>
 <h3>Run it</h3>
-<pre><code>python -m modules.disasters_pandemics</code></pre>
+<pre><code>python -m disasters_pandemics.module</code></pre>
 <p>If a file is missing, the error says which one and where to save it. When it finishes you have:</p>
 <table><thead><tr><th>Output</th><th>What it is</th></tr></thead><tbody>
 <tr><td><code>data/processed/disasters.csv</code>, <code>pandemic.csv</code></td><td>Yearly table, standardized, plus the domain score</td></tr>
 <tr><td><code>data/processed/*_meta.json</code></td><td>Weights, scenario rules, score mean and spread</td></tr>
-<tr><td><code>outputs/disasters_pandemics/</code></td><td>Cleaning log, test errors, K-means selection, Random Forest importances, figures: your own report evidence</td></tr>
+<tr><td><code>outputs/disasters_pandemics/</code></td><td>Your report evidence: <code>summary.json</code>, the supervised test errors (forecasting and event mix), K-means clusters, Isolation Forest flags, semi-supervised labels and confusion tables, and figures <code>fig_dp1</code>&ndash;<code>fig_dp5</code></td></tr>
 </tbody></table>
 <h3>Check it against the report</h3>
 <ul>
 <li>The cleaning log shows how many values were filled or flagged. Know these numbers; a reader may ask.</li>
 <li>Disaster deaths per million are very skewed. After log(1 + x) the skewness should drop from about 3.2 to about 1.0.</li>
+<li>K-means should find 46 ordinary, 16 major-disaster and 4 pandemic years; self-training on the death-rate indicators should recover 46 of 51 hidden years.</li>
 <li>The pandemic score should sit flat until 2019 and peak in 2021 near 4.6.</li>
 <li>The mortality score should fall from about 3.2 in 1959&ndash;1960; the climate score should rise from about &minus;1.9 to +1.9.</li>
 </ul>
@@ -126,7 +124,7 @@ python -m common.contract data/processed/pandemic.csv</code></pre>
 <div class="callout warn">With a single score the 2100 scenarios can only extend its trend, so the result is less informative than with raw indicators. Ask for the indicators if you can.</div></details>
 
 <details><summary>D. They only have a notebook or nothing yet</summary>
-<p>Ask them to save one table: a year column and the indicators they used, as <code>.csv</code> or <code>.xlsx</code>. In a notebook that is <code>df.to_csv("file.csv", index=False)</code>. Then use case B. If they have nothing, they can run the shared module for their domain on the real downloads (<code>python -m modules.climate</code> or <code>modules.demographics</code>); that is the fallback.</p></details>
+<p>Ask them to save one table: a year column and the indicators they used, as <code>.csv</code> or <code>.xlsx</code>. In a notebook that is <code>df.to_csv("file.csv", index=False)</code>. Then use case B. If they have nothing, they can run the shared module for their domain on the real downloads (<code>python -m common.reference_modules.climate</code> or <code>modules.demographics</code>); that is the fallback.</p></details>
 
 <details><summary>E. Monthly or daily data, or a different year range</summary>
 <p>Several rows in one year need a rule for combining them:</p>
@@ -141,14 +139,16 @@ python -m common.contract data/processed/pandemic.csv</code></pre>
 <li>the pandemic score peaks outside 2020&ndash;2023;</li>
 <li>a PCA loading is not positive, meaning one indicator moves against the others.</li></ul>
 <p>Every flip, fill and weight must go into the Methodology of the report so that it describes what was actually done.</p>
+
+<div class="callout"><b>Already done for this project.</b> Each member's work is in its own folder (<code>climate/</code> from the <code>nur-climate</code> branch, <code>mortality/</code> from <code>noe-demographics</code>) and is converted by <code>python run_all.py</code>: climate from <code>climate/data/clean/climate_full_cleaned.csv</code> (five indicators, <code>--pca</code>), mortality from <code>mortality/crude-death-rate.csv</code> with <code>--filter Entity=World</code>, because that file holds every country. <code>--filter</code> works for any file with one row per country and year.</div>
 </section>
 
 <section id="combine"><h2>4. Combine</h2>
 <pre><code>python -m tools.adopt status       # all four domains OK, none mixed with stub data
-python combine.py</code></pre>
+python -m integration.combine</code></pre>
 <p><code>combine.py</code> stops with a clear message if a domain is missing, invalid, or built from stub data while others are real. On success it writes <code>outputs/combined/</code>:</p>
 <p><code>index.csv</code>, <code>periods.csv</code>, <code>kmeans_selection.csv</code>, <code>label_spreading_confusion.csv</code>, <code>scenarios.csv</code>, <code>scenario_summary.csv</code>, <code>test_errors.csv</code>, <code>rf_importance.csv</code>, <code>results_summary.json</code> and figures 1&ndash;5.</p>
-<p>Open <code>results_summary.json</code> first. If <code>"data_is_stub"</code> is <code>true</code>, none of it is a finding.</p>
+<p>Open <code>INTEGRATION_STATUS.md</code> first. It lists each domain, where its file came from and whether it is final, followed by what is still to do. Until a teammate&rsquo;s files are installed, their domain comes from a reference run of the shared module code and the results are marked provisional. Then open <code>results_summary.json</code>. If <code>"data_is_stub"</code> is <code>true</code>, none of it is a finding.</p>
 </section>
 
 <section id="report"><h2>5. Update the report</h2>
